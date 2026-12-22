@@ -5,7 +5,7 @@
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(v1.0)-b31b1b.svg)](paper/paper.pdf)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25513245-steelblue.svg)](https://doi.org/10.5281/zenodo.25513245)
 [![OSF Preregistration](https://img.shields.io/badge/OSF%20Preregistration-10.17605%2FOSF.IO%2FGMXPD-0f766e.svg)](https://doi.org/10.17605/OSF.IO/GMXPD)
-[![23-Arm Scorecard](https://img.shields.io/badge/Confirmatory%20Suite-23%2F23%20Arms%20%C2%B7%200.0%20Wall%20Leak-dc2626.svg)](Figures/paper5_scorecard.md)
+[![23-Arm Scorecard](https://img.shields.io/badge/Confirmatory%20Suite-23%2F23%20Arms%20%C2%B7%200.0%20Wall%20Leak-deeppink.svg)](Figures/paper5_scorecard.md)
 [![Methodology: Distributed Authorship](https://img.shields.io/badge/Methodology-Distributed%20Authorship-darkgoldenrod.svg)](https://doi.org/10.5281/zenodo.25142369)
 
 [![Runtime: Oneiros Loom](https://img.shields.io/badge/Runtime-Oneiros%20Loom-39FF14.svg)](https://github.com/THiiiRD-v1/oneiros-loom)
