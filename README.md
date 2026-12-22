@@ -2,20 +2,20 @@
 
 ### The Optimization-Scaffolding vs. Inference-Bypass Paradox and Zero-KV-Cache Collapse in Continuous Latent Reasoning
 
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25513245-2563eb.svg)](https://doi.org/10.5281/zenodo.25513245)
-[![OSF Preregistration](https://img.shields.io/badge/OSF%20Preregistration-10.17605%2FOSF.IO%2FGMXPD-0f766e.svg)](https://doi.org/10.17605/OSF.IO/GMXPD)
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(v1.0)-b31b1b.svg)](paper/paper.pdf)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25513245-steelblue.svg)](https://doi.org/10.5281/zenodo.25513245)
+[![OSF Preregistration](https://img.shields.io/badge/OSF%20Preregistration-10.17605%2FOSF.IO%2FGMXPD-0f766e.svg)](https://doi.org/10.17605/OSF.IO/GMXPD)
 [![23-Arm Scorecard](https://img.shields.io/badge/Confirmatory%20Suite-23%2F23%20Arms%20%C2%B7%200.0%20Wall%20Leak-dc2626.svg)](Figures/paper5_scorecard.md)
-[![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
-[![Data & Paper: CC BY 4.0](https://img.shields.io/badge/Paper%20%26%20Data-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Methodology: Distributed Authorship](https://img.shields.io/badge/Methodology-Distributed%20Authorship-darkgoldenrod.svg)](https://doi.org/10.5281/zenodo.25142369)
 
-[![Runtime: Oneiros Loom](https://img.shields.io/badge/Runtime-Oneiros%20Loom-00FF41.svg)](https://github.com/THiiiRD-v1/oneiros-loom)
-[![Public Briefing](https://img.shields.io/badge/Public%20Briefing-Plain--English%20Guide-00B834.svg)](https://doi.org/10.5281/zenodo.25313890)
+[![Runtime: Oneiros Loom](https://img.shields.io/badge/Runtime-Oneiros%20Loom-39FF14.svg)](https://github.com/THiiiRD-v1/oneiros-loom)
+[![Public Briefing](https://img.shields.io/badge/Public%20Briefing-Plain--English%20Guide-darkblue.svg)](https://doi.org/10.5281/zenodo.25313890)
 [![Paper 1: Atlas](https://img.shields.io/badge/Paper%201-Oneiros%20Atlas-7E22CE.svg)](https://doi.org/10.5281/zenodo.24988414)
 [![Paper 2: Rosetta](https://img.shields.io/badge/Paper%202-Oneiros%20Rosetta-6B21A8.svg)](https://doi.org/10.5281/zenodo.25105746)
 [![Paper 3: Firewall](https://img.shields.io/badge/Paper%203-Oneiros%20Firewall-581C87.svg)](https://doi.org/10.5281/zenodo.25144434)
 [![Paper 4: Polygraph](https://img.shields.io/badge/Paper%204-Oneiros%20Polygraph-3B0764.svg)](https://doi.org/10.5281/zenodo.25249530)
-[![Methodology: Distributed Authorship](https://img.shields.io/badge/Methodology-Distributed%20Authorship-4C1D95.svg)](https://doi.org/10.5281/zenodo.25142369)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
+[![Data & Paper: CC BY 4.0](https://img.shields.io/badge/Paper%20%26%20Data-CC%20BY%204.0-chocolate.svg)](LICENSE)
 
 > **Joseph B. Tufano** (`THiiiRD-v1` / *The Locksmith*) · Independent Research — *Oneiros Loom Mechanistic Interpretability Study* · Preprint v1.0 (December 2026)
 
