@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Causal perturbation suite on ID test items ($\Delta$ pp vs.\ clean; exact two-sided McNemar $p$; parse failures PF shown in parentheses where non-zero). GPT-2 rows pool seeds 101+202 ($n=800$); Mamba-2 and Exp.\ 3 rows use seed 101 ($n=400$).}
+\label{tab:perturbations}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Backbone} & \textbf{Arm} & \textbf{\texttt{cross\_swap}} & \textbf{\texttt{k0\_strip}} & \textbf{\texttt{zero}} & \textbf{\texttt{noise}} & \textbf{\texttt{option\_flip}} \\
+\midrule
+GPT-2 (pool) & \texttt{pause} & -- & -0.13 & -0.38 & -0.25 & -- \\
+GPT-2 (pool) & \texttt{h\_100} & +0.00 & +0.25 & +0.12 & -0.50 & -- \\
+GPT-2 (pool) & \texttt{h\_067\_proj} & +0.00 & +0.00 & +0.25 & +0.37 & -- \\
+GPT-2 (pool) & \texttt{h\_100\_walled} & +0.25 & -0.13 & -0.13 & -0.63 & -1.50 \\
+GPT-2 (pool) & \texttt{h\_067\_proj\_walled} & +0.75 & +0.25 & +0.00 & +0.88 & -2.37 \\
+GPT-2 (pool) & \texttt{gist\_1pass\_walled} & +0.12 & +0.00 & -0.38 & -0.50 & -0.88 \\
+\midrule
+GPT-2 (s101) & \texttt{h\_067\_r128\_walled} & -0.25 & -1.25 & -1.25 & -1.75$^{*}$ & -1.50 \\
+GPT-2 (s101) & \texttt{h\_067\_r32\_walled} & -0.50 & +1.00 & +1.75 & -0.25 & -0.75 \\
+GPT-2 (s101) & \texttt{h\_067\_r8\_walled} & -0.50 & -1.50 & -1.50 & -0.75 & -5.25$^{*}$ \\
+\midrule
+Mamba-2 (s101) & \texttt{pause} & -- & -0.75 (PF=2) & -3.25$^{*}$ (PF=14) & -9.75$^{***}$ (PF=77) & -- \\
+Mamba-2 (s101) & \texttt{h\_100} & +0.75 (PF=1) & +1.25 (PF=1) & -2.50 (PF=19) & -9.25$^{***}$ (PF=59) & -- \\
+Mamba-2 (s101) & \texttt{h\_067\_proj} & +0.50 & +0.00 & +0.00 & +0.00 (PF=11) & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

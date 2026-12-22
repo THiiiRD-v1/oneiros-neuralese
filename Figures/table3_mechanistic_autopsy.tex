@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Mechanistic autopsy of latent representations across GPT-2 (seed 101; seed 202 matches closely) and Pure Mamba-2 (seed 101): SVD participation ratio (PR), Shannon effective rank, top-8 spectral energy ($E_8$), Step-4 logit-lens mode token and intermediate-path probability mass at $0.67L$ and $1.00L$ ($n=60$), final Stage-4 training loss, and ID test accuracy.}
+\label{tab:mechanistic}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Backbone} & \textbf{Arm} & \textbf{PR} & \textbf{ShRank} & \textbf{$E_8$} & \textbf{S4 $0.67L$ Mode (PM)} & \textbf{S4 $1.00L$ Mode (PM)} & \textbf{Train Loss} & \textbf{ID (\%)} \\
+\midrule
+GPT-2 & \texttt{h\_100} & 3.06 & 5.04 & 95.1\% & \texttt{$<$$|$endoftext$|$$>$} (0.0008) & \texttt{\#\#\#} (0.0067) & 0.0128 & 74.25 \\
+GPT-2 & \texttt{h\_067\_proj} & 4.23 & 14.93 & 73.8\% & \texttt{\#\#\#} (0.0000) & \texttt{\#\#\#} (0.0000) & 0.0134 & 70.75 \\
+GPT-2 & \texttt{h\_100\_walled} & 5.18 & 15.05 & 76.6\% & \texttt{us} (0.0357) & \texttt{ tor} (0.3079) & 0.0409 & 52.25 \\
+GPT-2 & \texttt{h\_067\_proj\_walled} & 2.76 & 6.68 & 88.0\% & \texttt{OULD} (0.0000) & \texttt{\#\#\#} (0.0046) & 0.0518 & 46.50 \\
+GPT-2 & \texttt{gist\_1pass\_walled} & 1.49 & 2.89 & 93.3\% & -- & -- & 0.0575 & 49.25 \\
+GPT-2 & \texttt{h\_067\_r128\_walled} & 2.31 & 4.87 & 91.9\% & \texttt{\#\#\#} (0.0011) & \texttt{\#\#\#} (0.0071) & 0.0512 & 47.75 \\
+GPT-2 & \texttt{h\_067\_r32\_walled} & 2.29 & 4.18 & 93.9\% & \texttt{\#\#\#} (0.0000) & \texttt{\#\#\#} (0.0003) & 0.0512 & 51.00 \\
+GPT-2 & \texttt{h\_067\_r8\_walled} & 1.18 & 1.50 & 100.0\% & \texttt{\#\#\#} (0.0001) & \texttt{\#\#\#} (0.0050) & 0.0482 & 52.00 \\
+\midrule
+Mamba-2 & \texttt{h\_100} & 2.38 & 4.08 & 94.8\% & \texttt{\textbackslash{}n} (0.0000) & \texttt{\#\#\#} (0.0000) & 0.0001 & 54.00 \\
+Mamba-2 & \texttt{h\_067\_proj} & 4.20 & 12.73 & 78.3\% & \texttt{ and} (0.0000) & \texttt{ is} (0.0836) & 0.0001 & 53.75 \\
+\bottomrule
+\end{tabular}
+\end{table}

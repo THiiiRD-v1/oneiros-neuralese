@@ -1,0 +1,164 @@
+{
+  "arm": "cot",
+  "model_id": "gpt2",
+  "backbone_kind": "gpt2",
+  "n_layers": 12,
+  "tap_layer_idx": 11,
+  "k_latent": 0,
+  "truncate_latent_layers": false,
+  "latent_layer_evals": 0,
+  "embed_radius": 3.9472,
+  "r_sem_067": 14.0339,
+  "best_val_id_acc": 0.94,
+  "peak_vram_gb": 6.9,
+  "test_id": {
+    "n": 400,
+    "k_eval": 0,
+    "accuracy": 0.9225,
+    "acc_by_hops": {
+      "2": 0.9339,
+      "3": 0.9149,
+      "4": 0.9203
+    },
+    "drift_curve": {},
+    "samples": [
+      {
+        "hops": 4,
+        "target": "morpus",
+        "pred": "morpus",
+        "ok": true,
+        "output": "Kip is a rempus.\nEvery rempus is a gwompus.\nEvery gwompus is a vumpus.\nEvery vumpus is a morpus.\n### Kip is a morpus."
+      },
+      {
+        "hops": 4,
+        "target": "blorpus",
+        "pred": "blorpus",
+        "ok": true,
+        "output": "Sally is a lumpus.\nEvery lumpus is a rempus.\nEvery rempus is a timpus.\nEvery timpus is a blorpus.\n### Sally is a blorpus."
+      },
+      {
+        "hops": 3,
+        "target": "shumpus",
+        "pred": "shumpus",
+        "ok": true,
+        "output": "Owen is a trimpus.\nEvery trimpus is a wumpus.\nEvery wumpus is a shumpus.\n### Owen is a shumpus."
+      }
+    ]
+  },
+  "test_ood": {
+    "n": 400,
+    "k_eval": 0,
+    "accuracy": 0.9075,
+    "acc_by_hops": {
+      "5": 0.8894,
+      "6": 0.9271
+    },
+    "drift_curve": {},
+    "samples": [
+      {
+        "hops": 5,
+        "target": "dorpus",
+        "pred": "dorpus",
+        "ok": true,
+        "output": "Milo is a grimpus.\nEvery grimpus is a rompus.\nEvery rompus is a bompus.\nEvery bompus is a torpus.\nEvery torpus is a dorpus.\n### Milo is a do"
+      },
+      {
+        "hops": 5,
+        "target": "sterpus",
+        "pred": "sterpus",
+        "ok": true,
+        "output": "Toby is a zhorpus.\nEvery zhorpus is a dumpus.\nEvery dumpus is a rompus.\nEvery rompus is a terpus.\nEvery terpus is a sterpus.\n### Toby is a s"
+      },
+      {
+        "hops": 5,
+        "target": "terpus",
+        "pred": "terpus",
+        "ok": true,
+        "output": "Owen is a torpus.\nEvery torpus is a trimpus.\nEvery trimpus is a rompus.\nEvery rompus is a snorpus.\nEvery snorpus is a terpus.\n### Owen is a "
+      }
+    ]
+  },
+  "test_ood_kplus2": null,
+  "ood_gap": -0.015,
+  "elapsed_sec": 2855.5,
+  "stage_logs": [
+    {
+      "stage": "stage 0/0",
+      "epoch": 1,
+      "loss": 0.3712,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 2,
+      "loss": 0.038,
+      "val_acc": 0.8167
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 3,
+      "loss": 0.0205,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 4,
+      "loss": 0.0139,
+      "val_acc": 0.8633
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 5,
+      "loss": 0.0093,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 6,
+      "loss": 0.0071,
+      "val_acc": 0.9033
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 7,
+      "loss": 0.0055,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 8,
+      "loss": 0.004,
+      "val_acc": 0.9233
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 9,
+      "loss": 0.0026,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 10,
+      "loss": 0.0021,
+      "val_acc": 0.9333
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 11,
+      "loss": 0.0015,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 12,
+      "loss": 0.0014,
+      "val_acc": 0.9367
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 13,
+      "loss": 0.0014,
+      "val_acc": 0.94
+    }
+  ]
+}

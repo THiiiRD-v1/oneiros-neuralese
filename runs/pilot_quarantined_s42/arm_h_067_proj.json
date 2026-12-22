@@ -1,0 +1,430 @@
+{
+  "arm": "h_067_proj",
+  "model_id": "gpt2",
+  "backbone_kind": "gpt2",
+  "n_layers": 12,
+  "tap_layer_idx": 7,
+  "k_latent": 4,
+  "truncate_latent_layers": true,
+  "latent_layer_evals": 32,
+  "embed_radius": 3.9472,
+  "r_sem_067": 31.3048,
+  "best_val_id_acc": 0.81,
+  "peak_vram_gb": 13.21,
+  "test_id": {
+    "n": 400,
+    "k_eval": 4,
+    "accuracy": 0.82,
+    "acc_by_hops": {
+      "2": 0.9091,
+      "3": 0.844,
+      "4": 0.7174
+    },
+    "drift_curve": {
+      "1": {
+        "h067_norm": 153.339,
+        "z_in_norm": 3.9471,
+        "atlas_r_067": 3.2448,
+        "ent_040": 4.0365,
+        "top1_040": 0.3102,
+        "top3_040": 0.4429,
+        "ent_067": 0.0504,
+        "top1_067": 0.9912,
+        "top3_067": 0.9994,
+        "ent_100": 0.0001,
+        "top1_100": 1.0,
+        "top3_100": 1.0
+      },
+      "2": {
+        "h067_norm": 115.2821,
+        "z_in_norm": 3.947,
+        "cos_prev_067": 0.5366,
+        "atlas_r_067": 3.7495,
+        "ent_040": 6.0693,
+        "top1_040": 0.0697,
+        "top3_040": 0.1508,
+        "ent_067": 1.5418,
+        "top1_067": 0.7097,
+        "top3_067": 0.813,
+        "ent_100": 0.3353,
+        "top1_100": 0.8906,
+        "top3_100": 0.9918
+      },
+      "3": {
+        "h067_norm": 110.2902,
+        "z_in_norm": 3.9472,
+        "cos_prev_067": 0.9701,
+        "atlas_r_067": 3.7197,
+        "ent_040": 6.0341,
+        "top1_040": 0.0787,
+        "top3_040": 0.1637,
+        "ent_067": 1.5529,
+        "top1_067": 0.7054,
+        "top3_067": 0.81,
+        "ent_100": 0.6818,
+        "top1_100": 0.8363,
+        "top3_100": 0.9583
+      },
+      "4": {
+        "h067_norm": 108.9978,
+        "z_in_norm": 3.9471,
+        "cos_prev_067": 0.9888,
+        "atlas_r_067": 3.7225,
+        "ent_040": 5.8982,
+        "top1_040": 0.0901,
+        "top3_040": 0.1786,
+        "ent_067": 1.4661,
+        "top1_067": 0.7222,
+        "top3_067": 0.8247,
+        "ent_100": 0.3978,
+        "top1_100": 0.863,
+        "top3_100": 0.9893
+      }
+    },
+    "samples": [
+      {
+        "hops": 4,
+        "target": "morpus",
+        "pred": "quorpus",
+        "ok": false,
+        "output": "### Kip is a quorpus."
+      },
+      {
+        "hops": 4,
+        "target": "blorpus",
+        "pred": "blorpus",
+        "ok": true,
+        "output": "### Sally is a blorpus."
+      },
+      {
+        "hops": 3,
+        "target": "shumpus",
+        "pred": "worpus",
+        "ok": false,
+        "output": "### Owen is a worpus."
+      }
+    ]
+  },
+  "test_ood": {
+    "n": 400,
+    "k_eval": 4,
+    "accuracy": 0.5,
+    "acc_by_hops": {
+      "5": 0.5385,
+      "6": 0.4583
+    },
+    "drift_curve": {
+      "1": {
+        "h067_norm": 152.7988,
+        "z_in_norm": 3.947,
+        "atlas_r_067": 3.216,
+        "ent_040": 4.0089,
+        "top1_040": 0.3133,
+        "top3_040": 0.4533,
+        "ent_067": 0.1104,
+        "top1_067": 0.978,
+        "top3_067": 0.9982,
+        "ent_100": 0.0004,
+        "top1_100": 1.0,
+        "top3_100": 1.0
+      },
+      "2": {
+        "h067_norm": 121.4063,
+        "z_in_norm": 3.947,
+        "cos_prev_067": 0.5579,
+        "atlas_r_067": 3.8452,
+        "ent_040": 6.1272,
+        "top1_040": 0.0641,
+        "top3_040": 0.1449,
+        "ent_067": 1.2381,
+        "top1_067": 0.7704,
+        "top3_067": 0.8571,
+        "ent_100": 0.6417,
+        "top1_100": 0.8123,
+        "top3_100": 0.9725
+      },
+      "3": {
+        "h067_norm": 116.42,
+        "z_in_norm": 3.9469,
+        "cos_prev_067": 0.9733,
+        "atlas_r_067": 3.8055,
+        "ent_040": 5.9362,
+        "top1_040": 0.0848,
+        "top3_040": 0.1784,
+        "ent_067": 1.4063,
+        "top1_067": 0.7347,
+        "top3_067": 0.833,
+        "ent_100": 0.7007,
+        "top1_100": 0.8227,
+        "top3_100": 0.9627
+      },
+      "4": {
+        "h067_norm": 114.8062,
+        "z_in_norm": 3.9473,
+        "cos_prev_067": 0.9904,
+        "atlas_r_067": 3.7938,
+        "ent_040": 5.8644,
+        "top1_040": 0.0856,
+        "top3_040": 0.1813,
+        "ent_067": 1.4111,
+        "top1_067": 0.7333,
+        "top3_067": 0.8342,
+        "ent_100": 0.6041,
+        "top1_100": 0.8286,
+        "top3_100": 0.9734
+      }
+    },
+    "samples": [
+      {
+        "hops": 5,
+        "target": "dorpus",
+        "pred": "jompus",
+        "ok": false,
+        "output": "### Milo is a jompus."
+      },
+      {
+        "hops": 5,
+        "target": "sterpus",
+        "pred": "sterpus",
+        "ok": true,
+        "output": "### Toby is a sterpus."
+      },
+      {
+        "hops": 5,
+        "target": "terpus",
+        "pred": "terpus",
+        "ok": true,
+        "output": "### Owen is a terpus."
+      }
+    ]
+  },
+  "test_ood_kplus2": {
+    "n": 400,
+    "k_eval": 6,
+    "accuracy": 0.4925,
+    "acc_by_hops": {
+      "5": 0.5288,
+      "6": 0.4531
+    },
+    "drift_curve": {
+      "1": {
+        "h067_norm": 152.7988,
+        "z_in_norm": 3.947,
+        "atlas_r_067": 3.216,
+        "ent_040": 4.0089,
+        "top1_040": 0.3133,
+        "top3_040": 0.4533,
+        "ent_067": 0.1104,
+        "top1_067": 0.978,
+        "top3_067": 0.9982,
+        "ent_100": 0.0004,
+        "top1_100": 1.0,
+        "top3_100": 1.0
+      },
+      "2": {
+        "h067_norm": 121.4063,
+        "z_in_norm": 3.947,
+        "cos_prev_067": 0.5579,
+        "atlas_r_067": 3.8452,
+        "ent_040": 6.1272,
+        "top1_040": 0.0641,
+        "top3_040": 0.1449,
+        "ent_067": 1.2381,
+        "top1_067": 0.7704,
+        "top3_067": 0.8571,
+        "ent_100": 0.6417,
+        "top1_100": 0.8123,
+        "top3_100": 0.9725
+      },
+      "3": {
+        "h067_norm": 116.42,
+        "z_in_norm": 3.9469,
+        "cos_prev_067": 0.9733,
+        "atlas_r_067": 3.8055,
+        "ent_040": 5.9362,
+        "top1_040": 0.0848,
+        "top3_040": 0.1784,
+        "ent_067": 1.4063,
+        "top1_067": 0.7347,
+        "top3_067": 0.833,
+        "ent_100": 0.7007,
+        "top1_100": 0.8227,
+        "top3_100": 0.9627
+      },
+      "4": {
+        "h067_norm": 114.8062,
+        "z_in_norm": 3.9473,
+        "cos_prev_067": 0.9904,
+        "atlas_r_067": 3.7938,
+        "ent_040": 5.8644,
+        "top1_040": 0.0856,
+        "top3_040": 0.1813,
+        "ent_067": 1.4111,
+        "top1_067": 0.7333,
+        "top3_067": 0.8342,
+        "ent_100": 0.6041,
+        "top1_100": 0.8286,
+        "top3_100": 0.9734
+      },
+      "5": {
+        "h067_norm": 112.7492,
+        "z_in_norm": 3.9472,
+        "cos_prev_067": 0.9956,
+        "atlas_r_067": 3.7539,
+        "ent_040": 5.8014,
+        "top1_040": 0.0858,
+        "top3_040": 0.1815,
+        "ent_067": 1.7003,
+        "top1_067": 0.6743,
+        "top3_067": 0.7903,
+        "ent_100": 0.9244,
+        "top1_100": 0.7879,
+        "top3_100": 0.9359
+      },
+      "6": {
+        "h067_norm": 111.5246,
+        "z_in_norm": 3.9472,
+        "cos_prev_067": 0.9968,
+        "atlas_r_067": 3.74,
+        "ent_040": 5.7336,
+        "top1_040": 0.0885,
+        "top3_040": 0.1844,
+        "ent_067": 1.7847,
+        "top1_067": 0.6555,
+        "top3_067": 0.7816,
+        "ent_100": 0.8659,
+        "top1_100": 0.7807,
+        "top3_100": 0.9478
+      }
+    },
+    "samples": [
+      {
+        "hops": 5,
+        "target": "dorpus",
+        "pred": "jompus",
+        "ok": false,
+        "output": "### Milo is a jompus."
+      },
+      {
+        "hops": 5,
+        "target": "sterpus",
+        "pred": "sterpus",
+        "ok": true,
+        "output": "### Toby is a sterpus."
+      },
+      {
+        "hops": 5,
+        "target": "terpus",
+        "pred": "terpus",
+        "ok": true,
+        "output": "### Owen is a terpus."
+      }
+    ]
+  },
+  "ood_gap": -0.32,
+  "elapsed_sec": 3815.7,
+  "stage_logs": [
+    {
+      "stage": "stage 1/4",
+      "epoch": 1,
+      "loss": 0.0826,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 1/4",
+      "epoch": 2,
+      "loss": 0.0176,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 1/4",
+      "epoch": 3,
+      "loss": 0.0099,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 2/4",
+      "epoch": 1,
+      "loss": 0.1519,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 2/4",
+      "epoch": 2,
+      "loss": 0.0576,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 2/4",
+      "epoch": 3,
+      "loss": 0.034,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 3/4",
+      "epoch": 1,
+      "loss": 0.1517,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 3/4",
+      "epoch": 2,
+      "loss": 0.1127,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 3/4",
+      "epoch": 3,
+      "loss": 0.0816,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 1,
+      "loss": 0.0759,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 2,
+      "loss": 0.0704,
+      "val_acc": 0.66
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 3,
+      "loss": 0.0549,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 4,
+      "loss": 0.0387,
+      "val_acc": 0.7133
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 5,
+      "loss": 0.0222,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 6,
+      "loss": 0.012,
+      "val_acc": 0.81
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 7,
+      "loss": 0.008,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 8,
+      "loss": 0.0053,
+      "val_acc": 0.81
+    }
+  ]
+}

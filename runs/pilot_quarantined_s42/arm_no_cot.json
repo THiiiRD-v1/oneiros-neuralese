@@ -1,0 +1,164 @@
+{
+  "arm": "no_cot",
+  "model_id": "gpt2",
+  "backbone_kind": "gpt2",
+  "n_layers": 12,
+  "tap_layer_idx": 11,
+  "k_latent": 0,
+  "truncate_latent_layers": false,
+  "latent_layer_evals": 0,
+  "embed_radius": 3.9472,
+  "r_sem_067": 22.188,
+  "best_val_id_acc": 0.4933,
+  "peak_vram_gb": 19.89,
+  "test_id": {
+    "n": 400,
+    "k_eval": 0,
+    "accuracy": 0.5025,
+    "acc_by_hops": {
+      "2": 0.4959,
+      "3": 0.539,
+      "4": 0.471
+    },
+    "drift_curve": {},
+    "samples": [
+      {
+        "hops": 4,
+        "target": "morpus",
+        "pred": "quorpus",
+        "ok": false,
+        "output": "### Kip is a quorpus."
+      },
+      {
+        "hops": 4,
+        "target": "blorpus",
+        "pred": "blorpus",
+        "ok": true,
+        "output": "### Sally is a blorpus."
+      },
+      {
+        "hops": 3,
+        "target": "shumpus",
+        "pred": "worpus",
+        "ok": false,
+        "output": "### Owen is a worpus."
+      }
+    ]
+  },
+  "test_ood": {
+    "n": 400,
+    "k_eval": 0,
+    "accuracy": 0.51,
+    "acc_by_hops": {
+      "5": 0.5048,
+      "6": 0.5156
+    },
+    "drift_curve": {},
+    "samples": [
+      {
+        "hops": 5,
+        "target": "dorpus",
+        "pred": "jompus",
+        "ok": false,
+        "output": "### Milo is a jompus."
+      },
+      {
+        "hops": 5,
+        "target": "sterpus",
+        "pred": "sterpus",
+        "ok": true,
+        "output": "### Toby is a sterpus."
+      },
+      {
+        "hops": 5,
+        "target": "terpus",
+        "pred": "scrompus",
+        "ok": false,
+        "output": "### Owen is a scrompus."
+      }
+    ]
+  },
+  "test_ood_kplus2": null,
+  "ood_gap": 0.0075,
+  "elapsed_sec": 1721.3,
+  "stage_logs": [
+    {
+      "stage": "stage 0/0",
+      "epoch": 1,
+      "loss": 0.4804,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 2,
+      "loss": 0.108,
+      "val_acc": 0.4667
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 3,
+      "loss": 0.0971,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 4,
+      "loss": 0.0929,
+      "val_acc": 0.4333
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 5,
+      "loss": 0.0866,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 6,
+      "loss": 0.0801,
+      "val_acc": 0.4733
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 7,
+      "loss": 0.0741,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 8,
+      "loss": 0.0654,
+      "val_acc": 0.4733
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 9,
+      "loss": 0.0586,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 10,
+      "loss": 0.0499,
+      "val_acc": 0.4933
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 11,
+      "loss": 0.0438,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 12,
+      "loss": 0.0397,
+      "val_acc": 0.4833
+    },
+    {
+      "stage": "stage 0/0",
+      "epoch": 13,
+      "loss": 0.0366,
+      "val_acc": 0.49
+    }
+  ]
+}

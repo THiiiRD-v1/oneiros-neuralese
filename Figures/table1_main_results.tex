@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Complete 23-arm confirmatory results across Experiments 1A--3 on ProsQA (ID: 2--4 hops, $n=400$/seed; OOD: 5--6 hops, $n=400$/seed; frozen OSF script SHA-256 \texttt{dca61f76}). Pooled GPT-2 rows aggregate seeds 101 and 202 ($n=800$).}
+\label{tab:main_results}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccccccc}
+\toprule
+\textbf{Backbone / Exp.} & \textbf{Arm} & \textbf{Seed} & \textbf{Wall} & \textbf{ID (\%)} & \textbf{4-Hop} & \textbf{OOD (\%)} & \textbf{OOD$_{k+2}$} & \textbf{Swap $\Delta$} & \textbf{$k{=}0$ $\Delta$} & \textbf{PR} \\
+\midrule
+GPT-2 (1A) & \texttt{cot} & 101 & No & 91.50 & 90.4 & 91.25 & -- & -- & -- & -- \\
+GPT-2 (1A) & \textbf{\texttt{h\_100}} & 101+202 & No & \textbf{75.50} & 57.2 & 48.12 & 47.9 & +0.00 & +0.25 & 2.97 \\
+GPT-2 (1A) & \texttt{h\_067\_proj} & 101+202 & No & 71.12 & 49.5 & 49.38 & 49.5 & +0.00 & +0.00 & 4.75 \\
+GPT-2 (1A) & \texttt{pause} & 101+202 & No & 67.00 & 49.6 & 51.38 & 51.1 & -- & -0.13 & -- \\
+GPT-2 (1A) & \texttt{no\_cot} & 101+202 & No & 47.75 & 44.2 & 51.00 & -- & -- & -- & -- \\
+\midrule
+GPT-2 (2) & \texttt{h\_100\_walled} & 101+202 & Yes & 51.38 & 50.8 & 47.88 & 47.5 & +0.25 & -0.13 & 4.33 \\
+GPT-2 (2) & \texttt{h\_067\_proj\_walled} & 101+202 & Yes & 49.00 & 46.8 & 46.88 & 46.9 & +0.75 & +0.25 & 6.07 \\
+GPT-2 (2) & \texttt{gist\_1pass\_walled} & 101+202 & Yes & 49.88 & 41.9 & 50.00 & 49.5 & +0.12 & +0.00 & 11.09 \\
+\midrule
+GPT-2 (3) & \texttt{h\_067\_r128\_walled} & 101 & Yes & 47.75 & 44.4 & 48.25 & 48.8 & -0.25 & -1.25 & 2.31 \\
+GPT-2 (3) & \texttt{h\_067\_r32\_walled} & 101 & Yes & 51.00 & 45.2 & 42.50 & 42.5 & -0.50 & +1.00 & 2.29 \\
+GPT-2 (3) & \texttt{h\_067\_r8\_walled} & 101 & Yes & 52.00 & 48.7 & 43.50 & 44.2 & -0.50 & -1.50 & 1.18 \\
+\midrule
+Mamba-2 (1B) & \textbf{\texttt{cot}} & 101 & No & \textbf{91.25} & 92.3 & 88.50 & -- & -- & -- & -- \\
+Mamba-2 (1B) & \textbf{\texttt{h\_100}} & 101 & No & \textbf{54.00} & 52.3 & 55.50 & 55.0 & +0.75 & +1.25 & 2.38 \\
+Mamba-2 (1B) & \textbf{\texttt{h\_067\_proj}} & 101 & No & \textbf{53.75} & 50.8 & 53.50 & 52.2 & +0.50 & +0.00 & 4.20 \\
+Mamba-2 (1B) & \texttt{pause} & 101 & No & 53.50 & 56.1 & 53.25 & 52.8 & -- & -0.75 & -- \\
+Mamba-2 (1B) & \texttt{no\_cot} & 101 & No & 53.25 & 50.8 & 55.75 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

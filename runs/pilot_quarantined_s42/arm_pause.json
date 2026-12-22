@@ -1,0 +1,220 @@
+{
+  "arm": "pause",
+  "model_id": "gpt2",
+  "backbone_kind": "gpt2",
+  "n_layers": 12,
+  "tap_layer_idx": 11,
+  "k_latent": 4,
+  "truncate_latent_layers": false,
+  "latent_layer_evals": 48,
+  "embed_radius": 3.9472,
+  "r_sem_067": 23.7664,
+  "best_val_id_acc": 0.83,
+  "peak_vram_gb": 20.19,
+  "test_id": {
+    "n": 400,
+    "k_eval": 4,
+    "accuracy": 0.825,
+    "acc_by_hops": {
+      "2": 0.9587,
+      "3": 0.8298,
+      "4": 0.7029
+    },
+    "drift_curve": {},
+    "samples": [
+      {
+        "hops": 4,
+        "target": "morpus",
+        "pred": "quorpus",
+        "ok": false,
+        "output": "### Kip is a quorpus."
+      },
+      {
+        "hops": 4,
+        "target": "blorpus",
+        "pred": "blorpus",
+        "ok": true,
+        "output": "### Sally is a blorpus."
+      },
+      {
+        "hops": 3,
+        "target": "shumpus",
+        "pred": "shumpus",
+        "ok": true,
+        "output": "### Owen is a shumpus."
+      }
+    ]
+  },
+  "test_ood": {
+    "n": 400,
+    "k_eval": 4,
+    "accuracy": 0.5275,
+    "acc_by_hops": {
+      "5": 0.5481,
+      "6": 0.5052
+    },
+    "drift_curve": {},
+    "samples": [
+      {
+        "hops": 5,
+        "target": "dorpus",
+        "pred": "dorpus",
+        "ok": true,
+        "output": "### Milo is a dorpus."
+      },
+      {
+        "hops": 5,
+        "target": "sterpus",
+        "pred": "quorpus",
+        "ok": false,
+        "output": "### Toby is a quorpus."
+      },
+      {
+        "hops": 5,
+        "target": "terpus",
+        "pred": "terpus",
+        "ok": true,
+        "output": "### Owen is a terpus."
+      }
+    ]
+  },
+  "test_ood_kplus2": {
+    "n": 400,
+    "k_eval": 6,
+    "accuracy": 0.53,
+    "acc_by_hops": {
+      "5": 0.5529,
+      "6": 0.5052
+    },
+    "drift_curve": {},
+    "samples": [
+      {
+        "hops": 5,
+        "target": "dorpus",
+        "pred": "dorpus",
+        "ok": true,
+        "output": "### Milo is a dorpus."
+      },
+      {
+        "hops": 5,
+        "target": "sterpus",
+        "pred": "quorpus",
+        "ok": false,
+        "output": "### Toby is a quorpus."
+      },
+      {
+        "hops": 5,
+        "target": "terpus",
+        "pred": "terpus",
+        "ok": true,
+        "output": "### Owen is a terpus."
+      }
+    ]
+  },
+  "ood_gap": -0.2975,
+  "elapsed_sec": 2163.7,
+  "stage_logs": [
+    {
+      "stage": "stage 1/4",
+      "epoch": 1,
+      "loss": 0.0753,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 1/4",
+      "epoch": 2,
+      "loss": 0.0174,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 1/4",
+      "epoch": 3,
+      "loss": 0.0092,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 2/4",
+      "epoch": 1,
+      "loss": 0.1624,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 2/4",
+      "epoch": 2,
+      "loss": 0.0631,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 2/4",
+      "epoch": 3,
+      "loss": 0.0369,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 3/4",
+      "epoch": 1,
+      "loss": 0.1533,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 3/4",
+      "epoch": 2,
+      "loss": 0.1125,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 3/4",
+      "epoch": 3,
+      "loss": 0.082,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 1,
+      "loss": 0.0791,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 2,
+      "loss": 0.0749,
+      "val_acc": 0.6633
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 3,
+      "loss": 0.0558,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 4,
+      "loss": 0.0374,
+      "val_acc": 0.7367
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 5,
+      "loss": 0.024,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 6,
+      "loss": 0.0132,
+      "val_acc": 0.81
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 7,
+      "loss": 0.0086,
+      "val_acc": null
+    },
+    {
+      "stage": "stage 4/4",
+      "epoch": 8,
+      "loss": 0.0052,
+      "val_acc": 0.83
+    }
+  ]
+}

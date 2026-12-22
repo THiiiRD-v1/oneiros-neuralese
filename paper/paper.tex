@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{microtype}
+\emergencystretch=3em
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage[skins,breakable]{tcolorbox}
+
+% Works seamlessly in Overleaf (root or Figures/ folder) and local/Colab builds
+\graphicspath{{Figures/}{../Figures/}{figures/}{../figures/}{./}}
+
+% ===========================================================================
+% RELEASE METADATA --- Final v1.0 Live Identifiers
+% ===========================================================================
+\newcommand{\zenododoi}{10.5281/zenodo.25513246}
+\newcommand{\zenodourl}{https://doi.org/10.5281/zenodo.25513246}
+\newcommand{\osfdoi}{10.17605/OSF.IO/GMXPD}
+\newcommand{\osfurl}{https://doi.org/10.17605/OSF.IO/GMXPD}
+\newcommand{\repourl}{https://github.com/THiiiRD-v1/oneiros-neuralese}
+\newcommand{\frozensha}{\nolinkurl{dca61f76b4304b60094c2ff3e927b9dfe2deca0e78c08203d159d89442681d2c}}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  justification=justified,
+  singlelinecheck=false,
+  skip=5pt
+}
+\captionsetup[table]{position=top, skip=5pt}
+\captionsetup[figure]{position=bottom, skip=7pt}
+
+\renewcommand{\arraystretch}{1.14}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+\definecolor{intuitionbg}{HTML}{F4F7FA}
+\definecolor{intuitionrule}{HTML}{3B82F6}
+\definecolor{auditbg}{HTML}{F8FAFC}
+\definecolor{auditrule}{HTML}{0F766E}
+
+\newtcolorbox{intuition}{
+  enhanced,
+  breakable=false,
+  colback=intuitionbg,
+  colframe=intuitionbg,
+  borderline west={2.5pt}{0pt}{intuitionrule},
+  boxrule=0pt,
+  arc=0pt,
+  left=10pt,
+  right=8pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=6pt,
+  after skip=9pt,
+  fontupper=\small,
+  before upper={\noindent\textbf{Plain-English Intuition: }}
+}
+
+\newtcolorbox{auditbox}[1]{
+  enhanced,
+  breakable=false,
+  colback=auditbg,
+  colframe=auditrule!45,
+  colbacktitle=auditrule!90,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=6pt,
+  after skip=9pt,
+  fontupper=\small
+}
+
+\newcommand{\tabnote}[1]{%
+  \par\vspace{3pt}%
+  \begin{minipage}{\textwidth}\footnotesize\textit{#1}\end{minipage}%
+}
+
+\newcommand{\botok}{\texttt{<bot>}}
+\newcommand{\eotok}{\texttt{<eot>}}
+\newcommand{\pausetok}{\texttt{<pause>}}
+\newcommand{\hone}{\texttt{h\_100}}
+\newcommand{\hmid}{\texttt{h\_067\_proj}}
+\newcommand{\xswap}{\texttt{cross\_swap}}
+\newcommand{\kstrip}{\texttt{k0\_strip}}
+
+\title{%
+  {\Large\textbf{Oneiros Neuralese: The Optimization-Scaffolding vs.\ Inference-Bypass Paradox and Zero-KV-Cache Collapse in Continuous Latent Reasoning}}\\[0.35em]
+  {\large An OSF-Preregistered, 23-Arm Causal and Mechanistic Audit Across GPT-2 and Pure Mamba-2 State-Space Models}%
+}
+
+\author{
+  \textbf{Joseph B. Tufano} \\[0.25em]
+  Independent Research --- Oneiros Loom Mechanistic Interpretability Study \\[0.2em]
+  \small\url{\repourl} \\[0.1em]
+  \small OSF: \href{\osfurl}{\texttt{\osfdoi}} \quad|\quad Zenodo DOI: \href{\zenodourl}{\texttt{\zenododoi}}
+}
+
+\date{Preprint (v1.0) --- December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Continuous latent reasoning methods such as COCONUT \citep{hao2024coconut} replace explicit verbal Chain-of-Thought (CoT) tokens with recurrent hidden-state vectors fed directly back into a model's input embedding stream, raising the prospect of faster, sub-verbal ``neuralese'' multi-hop search. Yet behavioral accuracy gains after staged CoT-removal curricula leave open a fundamental mechanistic question: \emph{do trained models actually compute through their continuous latent slots at inference time, or do those slots act merely as a training-time scaffold while inference bypasses them via the Transformer KV-cache?} Following an explicitly quarantined single-seed exploratory pilot (\texttt{seed=42}), we preregistered five falsifiable hypotheses (H1--H5; OSF DOI \texttt{\osfdoi}) and executed a frozen 23-arm confirmatory suite (\texttt{run2\_\allowbreak confirmatory\_\allowbreak v1\_2.py}, SHA-256 \texttt{dca61f76}) across GPT-2 124M (two fresh seeds, $n=800$ pooled in-distribution [ID] and $800$ out-of-distribution [OOD] ProsQA graphs) and Pure Mamba-2 130M (0\% attention, zero KV-cache; $n=400$ ID / $400$ OOD). We report five primary empirical findings:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=4pt]
+  \item \textbf{The Two-Tier Optimization-Scaffolding vs.\ Inference-Bypass Paradox (H1 Partially Falsified):} On unwalled GPT-2 124M, staged CoT-removal training with static \pausetok{} tokens lifts ID accuracy from $47.75\%$ (\texttt{no\_cot}) to $67.00\%$ ($+19.25\text{pp}$, exact McNemar $p = 6.60\times 10^{-19}$), and continuous $1.00L$ recurrence (\hone{}) adds a \emph{further} $+8.50\text{pp}$ to $75.50\%$ (pooled $p = 1.04\times 10^{-6}$, replicating identically at $+8.50\text{pp}$, $65/31$ discordant pairs, $p = 0.00068$ on both fresh seeds---formally falsifying preregistered sub-hypothesis H1(a)). Mid-layer recurrence (\hmid{}) likewise beats \pausetok{} ($71.12\%$, $+4.12\text{pp}$, $p = 0.0210$). Yet at inference time, swapping in a \emph{completely foreign problem's} latent vectors (\xswap{}) flips \textbf{0 out of 1,600} paired answers across \hone{} ($+0.00\text{pp}$, $p=1.0$) and \hmid{} ($+0.00\text{pp}$, $p=1.0$), and deleting all four latent slots (\kstrip{}) changes accuracy by $+0.25\text{pp}$ / $+0.00\text{pp}$ ($p \ge 0.6875$). Continuous recurrence acts as an effective \emph{gradient scaffold during optimization} that guides direct attention weights to a superior minimum, while the latent tokens themselves collapse into a low-rank subspace ($\text{PR} = 2.97$) and are causally bypassed at inference.
+  \item \textbf{Zero-KV-Cache Architectural Double Dissociation (H2 \& H3):} Removing KV-cache access to the premises collapses \emph{every} silent reasoning arm to the $50\%$ chance floor via two independent mechanisms. First, enforcing a physically airtight two-phase \eotok{} sequence wall on GPT-2 (\texttt{wall\_leak\_max\_diff} $= 0.0$ across all $9/9$ walled arms) crashes \hone{} by $-24.12\text{pp}$ ($75.50\% \to 51.38\%$, $p = 6.04\times 10^{-26}$) and \hmid{} by $-22.12\text{pp}$ ($71.12\% \to 49.00\%$, $p = 1.86\times 10^{-24}$), matching single-pass \texttt{gist\_1pass\_walled} ($49.88\%$, all pairwise $p \ge 0.20$). Second, Pure Mamba-2 130M---which natively lacks a KV-cache---easily solves ProsQA with explicit verbal CoT ($91.25\%$ ID / $88.50\%$ OOD, $+37.25\text{pp}$ over \hone{}, $p = 1.95\times 10^{-31}$), yet collapses to chance across all silent arms (\texttt{no\_cot} $53.25\%$, \texttt{pause} $53.50\%$, \hone{} $54.00\%$, \hmid{} $53.75\%$; all pairwise $p \ge 0.93$) despite memorizing all $3{,}000$ training graphs to cross-entropy loss $0.0001$.
+  \item \textbf{Null Subspace Sweep Behind the Wall (H4 \& H5):} Because full-rank ($r=768$) walled GPT-2 cannot clear the $50\%$ chance floor, Rosetta low-rank factorizations $W_r = BA$ at $r \in \{128, 32, 8\}$ remain statistically indistinguishable from chance ($47.75\%$, $51.00\%$, $52.00\%$; all $p \ge 0.071$), demonstrating that 124M-scale staged CoT-removal fails to construct a load-bearing continuous reasoning bottleneck even before bandwidth limits are imposed.
+  \item \textbf{Logit-Lens ``Thoughts'' Are Not Functional Reasoning:} Behind the physical wall, GPT-2 \texttt{h\_100\_walled} raises Step-4 $1.00L$ graph-path token probability mass to $30.8\%$ (seed~101) and $33.6\%$ (seed~202), decoding legitimate ProsQA subwords (\texttt{' tor'}, \texttt{' imp'}). On Mamba-2, tapping $0.67L + W$ (\hmid{}) successfully escapes \hone{}'s $100\%$ \texttt{'\#\#\#'} fixed-point collapse, lifting path mass from $0.0000 \to 0.0836$ and nearly doubling SVD participation ratio ($2.38 \to 4.20$, Shannon rank $12.73$). Yet neither model clears chance ($51.4\%$ and $53.8\%$) or exhibits non-zero \xswap{} sensitivity, proving that linear/logit-lens decodability of intermediate tokens is insufficient evidence of causal latent reasoning.
+  \item \textbf{Gaussian-Noise Perturbation Artifacts Exposed by Parse-Failure Audits:} On Mamba-2 \texttt{pause} ($-9.75\text{pp}$, $p<10^{-3}$) and \hone{} ($-9.25\text{pp}$, $p<10^{-3}$), isotropic Gaussian slot noise produces apparent ``causal'' accuracy drops that vanish entirely under \xswap{} ($+0.75\text{pp}$) and \kstrip{} ($+1.25\text{pp}$). Auditing output formatting reveals that Gaussian noise merely pushes recurrent SSM states off-manifold and triggers massive syntax breakage ($\text{PF}=77$ and $\text{PF}=59$ parse failures vs.\ $\text{PF}=1$--$2$ clean), underscoring that causal slot-swap and slot-deletion controls are mandatory for latent-reasoning audits.
+\end{enumerate}
+\end{abstract}
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+% ===========================================================================
+
+Explicit Chain-of-Thought (CoT) prompting dramatically expands the multi-hop reasoning capabilities of autoregressive language models, but forces every intermediate step through a discrete vocabulary bottleneck. Continuous latent reasoning architectures---exemplified by COCONUT \citep{hao2024coconut}---propose bypassing discrete token emission during intermediate reasoning: a model emits a start-of-thought delimiter \botok{}, loops its own continuous residual-stream activations back as input embeddings for $k$ silent steps, emits \eotok{}, and decodes the final answer. In principle, continuous ``neuralese'' recurrence could maintain superpositions over parallel search branches (such as breadth-first traversal on graph-reasoning tasks like ProsQA) without committing early to a single verbal path.
+
+Earlier work in the \textsc{Oneiros} mechanistic interpretability series established two complementary properties of internal residual-stream channels across Transformers, DeltaNet hybrids, and State-Space Models (SSMs): (i) semantic activations live on an invariant mid-stack manifold near $\approx 0.67L$ that is far cleaner than final-layer unembedding states \citep{tufano2026atlas}, and (ii) linear maps of modest rank ($r \approx 32$--$128$) can causally transfer concept states and audit epistemic states across fundamentally different architectures \citep{tufano2026rosetta,tufano2026firewall,tufano2026polygraph}. Those results motivated a natural next question for Paper~5 (\emph{Oneiros Neuralese}): if continuous hidden states can carry causal information \emph{between} models, how do they behave when looped back into the \emph{same} model across multiple silent reasoning steps?
+
+Crucially, however, evaluating latent reasoning purely by final-answer accuracy carries a severe methodological hazard. Prior work on pause tokens \citep{goyal2024pause} and filler tokens \citep{pfau2024dot} demonstrates that Transformers can gain substantial accuracy simply from extra forward-pass compute or curriculum-induced weight adaptation without storing meaningful intermediate variables inside the filler positions themselves. In an unwalled Transformer, the answer token at the end of a prompt still possesses an unobstructed causal KV-cache directly back to every premise token. Consequently, a model trained via staged CoT removal can appear to ``reason silently'' while in fact routing its inference directly from the prompt's KV-cache to the answer head.
+
+\begin{intuition}
+Imagine teaching a student to solve maze puzzles by gradually taking away their scratchpad paper while leaving four blank Post-it notes on the desk. When test day arrives, the student scores 75.5\%---much higher than a student who never got the gradual coaching (47.8\%). It is tempting to conclude the student is writing invisible notes on the Post-its. But if you secretly swap their Post-it notes with notes from a completely different maze, or yank the Post-its off the desk altogether, and their answers change \textbf{0 out of 1,600 times}, you have proven the Post-its were not holding the solution at test time. They were training wheels that helped the student's visual cortex learn shortcuts directly from the maze on the page. When we then put up an opaque screen so the student can \emph{only} look at the Post-its (or test a student whose architecture has no photographic memory of the page, like Mamba-2), their score drops straight to a 50/50 coin flip.
+\end{intuition}
+
+To separate genuine continuous latent reasoning from training-time scaffolding and KV-cache shortcuts, we conducted an exploratory single-seed pilot on GPT-2 124M (\texttt{seed=42}; Section~\ref{sec:pilot}), formulated five explicit falsifiable hypotheses (H1--H5), froze our entire experimental codebase (\texttt{run2\_\allowbreak confirmatory\_\allowbreak v1\_2.py}, SHA-256 \texttt{dca61f76...}) on the Open Science Framework prior to running any confirmatory seed (\href{\osfurl}{\texttt{\osfdoi}}), and executed all 23 preregistered arms without post-hoc filtering, arm dropping, or seed cherry-picking.
+
+Our findings reveal a sharper and more nuanced reality than either naive enthusiasm for neuralese or naive dismissal of latent recurrence:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Continuous recurrence genuinely helps \emph{optimization},} beating static \pausetok{} controls by an exact, reproducible $+8.50\text{pp}$ across both fresh GPT-2 seeds ($p = 1.04\times 10^{-6}$ pooled)---falsifying our own preregistered sub-hypothesis H1(a).
+  \item \textbf{Yet inference completely bypasses the latent slots,} with $0/1{,}600$ answers flipped under cross-prompt vector swapping (\xswap{}) and $\le 0.25\text{pp}$ shift under complete slot deletion (\kstrip{}).
+  \item \textbf{Removing KV-cache re-reading collapses silent reasoning to chance across both paradigms,} whether blocked externally by a physically verified two-phase \eotok{} wall on GPT-2 ($49.0\%$--$51.4\%$) or absent architecturally in Pure Mamba-2 130M ($53.3\%$--$54.0\%$, vs.\ $91.25\%$ explicit CoT).
+  \item \textbf{Standard interpretability diagnostics can mislead in both directions:} logit-lens path mass can climb above $30\%$ on walled models that score at coin-flip chance, while Gaussian noise perturbations can fabricate $-9.8\text{pp}$ ``causal'' drops purely by breaking output syntax.
+\end{itemize}
+
+% ===========================================================================
+\section{Quarantined Exploratory Pilot (\texttt{seed=42})}
+\label{sec:pilot}
+% ===========================================================================
+
+To maintain a strict firewall between hypothesis generation and confirmatory testing, we disclose all pre-registration pilot data here and exclude them from all confirmatory statistics, tables, and figures.
+
+Prior to locking our OSF protocol, we ran an exploratory depth-loop ablation (\texttt{run1\_gpt2\_v3}, GPT-2 124M \citep{radford2019gpt2}, \texttt{seed=42}) on synthetic ProsQA directed acyclic graphs (DAGs) with $N_{\text{train}}=5{,}000$ (2--4 hops), $N_{\text{val}}=300$ (2--4 hops), $N_{\text{test\_id}}=400$ (2--4 hops), and $N_{\text{test\_ood}}=400$ (5--6 hops). All curriculum arms branched from a shared Stage-0 CoT checkpoint. The pilot yielded:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Baselines:} Explicit verbal CoT (\texttt{cot}) achieved $92.25\%$ ID / $90.75\%$ OOD; direct-answer \texttt{no\_cot} sat at $50.25\%$ ID / $51.00\%$ OOD (chance $= 50.0\%$).
+  \item \textbf{Silent arms ($k=4$):} Static \pausetok{} ($82.50\%$ ID / $52.75\%$ OOD) matched or exceeded all three continuous-recurrence arms: mid-layer projected \hmid{} ($82.00\%$ ID / $50.00\%$ OOD), raw final-layer \hone{} ($78.00\%$ ID / $51.75\%$ OOD), and sphere-matched \texttt{h\_100\_sphere} ($76.50\%$ ID / $50.75\%$ OOD).
+  \item \textbf{Causal autopsy (\texttt{gate1\_\allowbreak autopsy\_\allowbreak results.json}, $n=400$ ID):} Across all three latent arms, cross-prompt vector swapping (\xswap{}), zeroing (\texttt{zero}), and deleting all four latent slots (\kstrip{}) shifted accuracy by only $-1.00\text{pp}$ to $+0.25\text{pp}$ (all exact McNemar $p \ge 0.125$). Logit-lens inspection \citep{nostalgebraist2020logitlens} revealed that \texttt{h\_100\_sphere} collapsed to a \texttt{'\#\#\#'} fixed-point attractor ($p=1.000$, $60/60$ items), whereas \hmid{} preserved an interpretable vertical $0.67L \to 1.00L$ readout.
+\end{itemize}
+
+This pilot directly motivated our preregistered confirmatory design: (1) test whether the bypass phenomenon and \pausetok{} parity replicate on fresh seeds (Exp~1A / H1); (2) test a pure State-Space Model with zero KV-cache (Exp~1B / H2); (3) erect a physically airtight two-phase \eotok{} wall that deletes all premise tokens from the answer decoder's tensor (Exp~2 / H3--H4); and (4) sweep linear bottleneck ranks behind that wall (Exp~3 / H5).
+
+% ===========================================================================
+\section{Confirmatory Experimental Protocol (OSF-Preregistered)}
+\label{sec:methods}
+% ===========================================================================
+
+All confirmatory experiments were executed using a single, unmodified script (\texttt{run2\_\allowbreak confirmatory\_\allowbreak v1\_2.py}, SHA-256 \texttt{\frozensha}) preregistered on OSF (\href{\osfurl}{\texttt{\osfdoi}}) before any confirmatory seed was launched. Only throwaway engineering smoke checks (\texttt{seed=9999}, $N_{\text{train}}=160$) were run prior to freezing the script to verify VRAM limits, Mamba-2 throughput, and zero-leakage tensor assertions.
+
+\subsection{Balanced Anti-Shortcut ProsQA DAG Benchmark}
+\label{sec:prosqa}
+Each confirmatory seed (\texttt{seed=101} and \texttt{seed=202}) deterministically generates strictly disjoint ProsQA DAG splits following Algorithm~1 of \citet{hao2024coconut}, with symmetric anti-shortcut constraints:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Each instance constructs a directed acyclic graph of 15--21 nodes rooted at an entity node (Node~0, e.g., \emph{``Alex is a grimpus.''}) and a distractor root (Node~1), using 24 entity names and 48 synthetic nonce concepts.
+  \item A guaranteed shortest directed path of exact length $h \in [2,4]$ (ID) or $h \in [5,6]$ (OOD) connects Node~0 to a leaf \texttt{target}, while a comparable-depth distractor chain from Node~1 reaches a leaf \texttt{decoy} with \emph{zero} directed path from Node~0. Both leaves have matched degree, distractor edges are shuffled among all premises, and option order (\emph{``Is Alex a \texttt{<opt\_a>} or \texttt{<opt\_b>}?''}) is randomized uniformly so binary chance is exactly $50.0\%$.
+  \item \textbf{Split sizes:} All GPT-2 experiments (Exps~1A, 2, 3) use $N_{\text{train}}=5{,}000$ (2--4 hops); Pure Mamba-2 (Exp~1B) uses $N_{\text{train}}=3{,}000$ (2--4 hops, preregistered via \texttt{--n-train 3000} for L4 throughput). Every backbone and arm shares identical held-out split sizes: $N_{\text{val}}=300$ (2--4 hops, strictly for checkpoint selection), $N_{\text{test\_id}}=400$ (2--4 hops), and $N_{\text{test\_ood}}=400$ (5--6 hops).
+\end{itemize}
+
+\subsection{Backbones, Latent Recurrence Variants, and the Physical \eotok{} Wall}
+\label{sec:architectures}
+We evaluate two parameter-matched backbones with opposite sequence-mixing mechanics:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{GPT-2 124M} (\texttt{gpt2}; 12 Transformer layers, $d=768$, full causal self-attention KV-cache). Tap depths correspond to $1.00L$ (block index 11, post-final LayerNorm) and $0.67L$ (block index 7, matching the semantic sweet spot identified in \citet{tufano2026atlas}).
+  \item \textbf{Pure Mamba-2 130M} (\texttt{AntonV/mamba2-130m-hf}; 24 SSD layers, $d=768$, 0\% self-attention, zero KV-cache \citep{dao2024mamba2}). Tap depths are $1.00L$ (block index 23) and $0.67L$ (block index 15). Because Mamba-2 compresses all prior context into a fixed-size recurrent state, it cannot attend backward over premise tokens past the latent slots.
+\end{enumerate}
+
+\paragraph{Training arms.} Within each $(\text{backbone}, \text{seed})$, all curriculum arms branch from the \emph{exact same} shared Stage-0 CoT checkpoint (5 epochs of full CoT with \botok{}\eotok{} delimiters) and undergo progressive CoT-removal across Stages~1--3 (2 epochs each, replacing 1, 2, and 3 verbal reasoning steps with continuous latent slots) followed by Stage~4 (8 epochs with $k=4$ silent slots and answer-only cross-entropy loss; best checkpoint selected on \texttt{val\_id} every 2 epochs). Single-stage baselines (\texttt{no\_cot} and \texttt{cot}) train for a matched 13 epochs ($5+8$). Optimization uses AdamW ($\text{lr}=10^{-4}$, weight decay $0.01$, cosine decay with 10\% warmup, grad clip $1.0$, effective batch size $32$, \texttt{bfloat16} AMP + TF32).
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \texttt{cot} / \texttt{no\_cot}: Explicit verbal CoT ceiling and direct-answer ($k=0$) floor.
+  \item \texttt{pause}: Static learnable \pausetok{} embedding repeated $k=4$ times (zero recurrence; isolates curriculum and extra-token compute \citep{goyal2024pause}).
+  \item \hone{}: Standard COCONUT recurrence feeding the final normalized hidden state $\mathrm{LN}_f(h_{1.00L})$ directly as the next input embedding for $k=4$ steps.
+  \item \hmid{}: Mid-layer recurrence tapping $h_{0.67L}$, applying a learned linear adapter $W_{0.67L\to 0}$ (initialized semi-orthogonally), and sphere-matching onto GPT-2/Mamba-2's Layer-0 token-embedding norm radius to prevent the norm shock documented in \citet{tufano2026atlas}.
+\end{itemize}
+
+\paragraph{Experiment 2: Physically airtight two-phase \eotok{} wall.} Rather than relying on custom 4D attention masks---which can suffer subtle leak paths through query tokens across layers---we physically split the forward pass into two separate tensors:
+{\small
+\begin{align*}
+  \text{Phase 1 (Encoder):}\quad & [\text{Premises},\, \text{Query},\, \texttt{\textbackslash n},\, \botok{},\, \text{slot}_1 \dots \text{slot}_k] \longrightarrow Z \in \mathbb{R}^{B \times k \times d}, \\
+  \text{Phase 2 (Decoder):}\quad & [\botok{},\, Z_1, \dots, Z_k,\, \eotok{},\, \text{Bare Query},\, \texttt{\textbackslash n},\, \text{Target}].
+\end{align*}
+}%
+\emph{Zero premise tokens exist anywhere in Phase~2's input tensor.} Gradients flow cleanly end-to-end from Phase~2's answer loss through $Z$ into Phase~1. Before every walled arm trains, the script runs an automated invariance check verifying that perturbing the premises while holding $Z$ fixed produces \texttt{wall\_leak\_max\_diff} $= 0.0$ in Phase~2 logits. Alongside recurrent \texttt{h\_100\_walled} and \texttt{h\_067\_proj\_walled}, we include a non-recurrent single-pass gist compression control (\texttt{gist\_1pass\_walled} \citep{mu2023gist}) extracting 4 parallel \pausetok{} slots from $0.67L + W$ in one pass.
+
+\paragraph{Experiment 3: Rosetta low-rank linear wire sweep behind the wall.} To measure minimum subspace bandwidth for silent multi-hop reasoning (inspired by the $r=32$--$128$ semantic passbands in \citet{tufano2026rosetta}), we factorize $W_{0.67L\to 0} = B A$ ($A \in \mathbb{R}^{r\times d}$, $B \in \mathbb{R}^{d\times r}$, semi-orthogonal initialization) at exact ranks $r \in \{128, 32, 8\}$ behind the physical wall (\texttt{h\_067\_r128\_walled}, \texttt{h\_067\_r32\_walled}, \texttt{h\_067\_r8\_walled}).
+
+\subsection{Automated Causal Perturbation and Mechanistic Autopsy Suite}
+\label{sec:autopsy}
+Every completed arm automatically executes an identical held-out evaluation suite on all $n=400$ \texttt{test\_id} items (and $n=400$ \texttt{test\_ood} items, plus $k+2=6$ test-time latent extrapolation \texttt{OOD}$_{k+2}$):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{\xswap{} (Causal content test):} Replaces example $i$'s latent slot vectors $Z^{(i)}$ with the vectors $Z^{(j)}$ generated from a \emph{different} test problem $j = (i + 1) \bmod 400$ (keeping norms, manifold geometry, and position identical). Genuine latent reasoning must collapse under \xswap{}.
+  \item \textbf{\kstrip{} (Slot-necessity test):} Deletes all $k=4$ latent slots at inference ($k=0$), leaving only \botok{}\eotok{}.
+  \item \textbf{\texttt{zero} and \texttt{noise}:} Replaces $Z$ with all zeros or norm-matched isotropic Gaussian noise. We explicitly track \textbf{parse failures (PF)}---outputs failing to match \texttt{\#\#\# <Entity> is a <concept>.}---to distinguish semantic degradation from off-manifold syntax breakage.
+  \item \textbf{\texttt{option\_flip} (Walled arms):} Holds Phase~1's $Z$ fixed while swapping \texttt{<opt\_a>} $\leftrightarrow$ \texttt{<opt\_b>} in Phase~2's bare query, separating semantic concept transmission from a 1-bit positional pointer.
+  \item \textbf{Geometric and Logit-Lens Diagnostics:} Computes the singular value spectrum of centered latent vectors $Z$ across all 400 ID problems---reporting Participation Ratio $\text{PR} = (\sum \sigma_i^2)^2 / \sum \sigma_i^4$, Shannon effective rank $\exp(-\sum p_i \log p_i)$, and top-$k$ cumulative spectral energy ($E_8, E_{32}$)---plus a 60-item logit-lens readout at $0.67L$ and $1.00L$ measuring mode top-1 tokens and total probability mass assigned to valid graph-path concepts.
+\end{enumerate}
+All statistical comparisons report exact two-sided McNemar $p$-values on paired item outcomes and $95\%$ Wilson confidence intervals.
+
+\FloatBarrier
+% ===========================================================================
+\section{Confirmatory Results}
+\label{sec:results}
+% ===========================================================================
+
+All 23 preregistered arms completed cleanly under the single frozen script hash (\texttt{dca61f76...}), with \texttt{wall\_leak\_max\_diff} $= 0.0$ confirmed across all $9/9$ walled arms. Table~\ref{tab:main_results} summarizes the full 23-arm scorecard; Figure~\ref{fig:double_dissociation} visualizes the overarching architectural double dissociation.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete 23-arm confirmatory results across Experiments 1A--3 on ProsQA (ID: 2--4 hops, $n=400$/seed; OOD: 5--6 hops, $n=400$/seed; frozen OSF script SHA-256 \texttt{dca61f76}). Pooled GPT-2 rows aggregate fresh seeds 101 and 202 ($n=800$). Swap $\Delta$ and $k{=}0$ $\Delta$ report percentage-point shifts under \xswap{} and \kstrip{}; PR is the SVD participation ratio of collected $Z$ vectors ($d=768$).}
+\label{tab:main_results}
+\begin{adjustbox}{max width=\textwidth}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccccccc}
+\toprule
+\makecell[l]{\textbf{Backbone}\\\textbf{(Exp.)}} & \textbf{Arm} & \textbf{Seed} & \textbf{Wall} & \makecell{\textbf{ID}\\\textbf{(\%)}} & \textbf{4-Hop} & \makecell{\textbf{OOD}\\\textbf{(\%)}} & \textbf{OOD$_{k+2}$} & \makecell{\textbf{Swap}\\\textbf{$\Delta$}} & \makecell{\textbf{$k{=}0$}\\\textbf{$\Delta$}} & \textbf{PR} \\
+\midrule
+GPT-2 (1A) & \texttt{cot} & 101 & No & 91.50 & 90.4 & 91.25 & -- & -- & -- & -- \\
+GPT-2 (1A) & \textbf{\texttt{h\_100}} & 101+202 & No & \textbf{75.50} & 57.2 & 48.12 & 47.9 & +0.00 & +0.25 & 2.97 \\
+GPT-2 (1A) & \texttt{h\_067\_proj} & 101+202 & No & 71.12 & 49.5 & 49.38 & 49.5 & +0.00 & +0.00 & 4.75 \\
+GPT-2 (1A) & \texttt{pause} & 101+202 & No & 67.00 & 49.6 & 51.38 & 51.1 & -- & -0.13 & -- \\
+GPT-2 (1A) & \texttt{no\_cot} & 101+202 & No & 47.75 & 44.2 & 51.00 & -- & -- & -- & -- \\
+\midrule
+GPT-2 (2) & \texttt{h\_100\_walled} & 101+202 & Yes & 51.38 & 50.8 & 47.88 & 47.5 & +0.25 & -0.13 & 4.33 \\
+GPT-2 (2) & \texttt{h\_067\_proj\_walled} & 101+202 & Yes & 49.00 & 46.8 & 46.88 & 46.9 & +0.75 & +0.25 & 6.07 \\
+GPT-2 (2) & \texttt{gist\_1pass\_walled} & 101+202 & Yes & 49.88 & 41.9 & 50.00 & 49.5 & +0.12 & +0.00 & 11.09 \\
+\midrule
+GPT-2 (3) & \texttt{h\_067\_r128\_walled} & 101 & Yes & 47.75 & 44.4 & 48.25 & 48.8 & -0.25 & -1.25 & 2.31 \\
+GPT-2 (3) & \texttt{h\_067\_r32\_walled} & 101 & Yes & 51.00 & 45.2 & 42.50 & 42.5 & -0.50 & +1.00 & 2.29 \\
+GPT-2 (3) & \texttt{h\_067\_r8\_walled} & 101 & Yes & 52.00 & 48.7 & 43.50 & 44.2 & -0.50 & -1.50 & 1.18 \\
+\midrule
+Mamba-2 (1B) & \textbf{\texttt{cot}} & 101 & No & \textbf{91.25} & 92.3 & 88.50 & -- & -- & -- & -- \\
+Mamba-2 (1B) & \textbf{\texttt{h\_100}} & 101 & No & \textbf{54.00} & 52.3 & 55.50 & 55.0 & +0.75 & +1.25 & 2.38 \\
+Mamba-2 (1B) & \textbf{\texttt{h\_067\_proj}} & 101 & No & \textbf{53.75} & 50.8 & 53.50 & 52.2 & +0.50 & +0.00 & 4.20 \\
+Mamba-2 (1B) & \texttt{pause} & 101 & No & 53.50 & 56.1 & 53.25 & 52.8 & -- & -0.75 & -- \\
+Mamba-2 (1B) & \texttt{no\_cot} & 101 & No & 53.25 & 50.8 & 55.75 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabnote{Individual GPT-2 seed ID accuracies: \texttt{h\_100} $74.25\%$ (s101) / $76.75\%$ (s202); \texttt{h\_067\_proj} $70.75\%$ / $71.50\%$; \texttt{pause} $65.75\%$ / $68.25\%$; \texttt{no\_cot} $45.50\%$ / $50.00\%$; \texttt{h\_100\_walled} $52.25\%$ / $50.50\%$; \texttt{h\_067\_proj\_walled} $46.50\%$ / $51.50\%$; \texttt{gist\_1pass\_walled} $49.25\%$ / $50.50\%$. Full per-seed 95\% Wilson CIs appear in the released \texttt{paper5\_metrics.json}.}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_double_dissociation.pdf}
+  \caption{\textbf{Zero-KV-Cache Architectural Double Dissociation.} \textbf{A:} On GPT-2 124M (pooled across fresh seeds 101+202, $n=800$; \texttt{cot} and Exp~3 on seed~101, $n=400$), unwalled staged CoT-removal curricula lift ID accuracy to $67.0\%$--$75.5\%$ while remaining at chance on OOD 5--6 hop graphs ($48.1\%$--$51.4\%$). Erecting a physically verified \eotok{} wall (0 premise tokens in Phase~2) collapses every walled arm straight to the $50\%$ chance band ($49.0\%$--$52.0\%$). \textbf{B:} Pure Mamba-2 130M (0\% attention, zero KV-cache) achieves $91.25\%$ ID / $88.50\%$ OOD with verbal CoT, yet collapses to chance across all four silent arms ($53.25\%$--$54.00\%$), replicating the walled-Transformer failure without any external mask.}
+  \label{fig:double_dissociation}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Experiment 1A: The Optimization-Scaffolding vs.\ Inference-Bypass Paradox}
+\label{sec:exp1a}
+% ---------------------------------------------------------------------------
+Unwalled GPT-2 124M exposes a striking two-tier paradox across both fresh confirmatory seeds (\texttt{seed=101} and \texttt{seed=202}, Figure~\ref{fig:bypass_paradox}A):
+
+\paragraph{Tier 1 (Curriculum scaffolding).} Training GPT-2 with staged CoT removal and static \pausetok{} slots lifts ID accuracy by $+19.25\text{pp}$ over direct \texttt{no\_cot} ($67.00\%$ vs.\ $47.75\%$, discordant pairs $232/78$, exact McNemar $p = 6.60\times 10^{-19}$; replicating cleanly on seed~101 [$+20.25\text{pp}$, $p = 8.66\times 10^{-11}$] and seed~202 [$+18.25\text{pp}$, $p = 2.27\times 10^{-9}$]). Yet deleting all four \pausetok{} slots at inference (\kstrip{}) moves accuracy by $-0.13\text{pp}$ ($p=1.0000$).
+
+\paragraph{Tier 2 (Recurrent gradient scaffolding --- H1(a) formally falsified).} Contrary to our single-seed pilot where \pausetok{} ($82.50\%$) slightly edged out \hone{} ($78.00\%$), on both fresh confirmatory seeds continuous $1.00L$ recurrence (\hone{}) beats static \pausetok{} by an \emph{identical} $+8.50\text{pp}$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \texttt{seed=101}: \hone{} $74.25\%$ vs.\ \texttt{pause} $65.75\%$ ($+8.50\text{pp}$, $65/31$ discordant pairs, $p = 0.00068$).
+  \item \texttt{seed=202}: \hone{} $76.75\%$ vs.\ \texttt{pause} $68.25\%$ ($+8.50\text{pp}$, $65/31$ discordant pairs, $p = 0.00068$).
+  \item \textbf{Pooled ($n=800$):} \hone{} $75.50\%$ vs.\ \texttt{pause} $67.00\%$ ($+8.50\text{pp}$, $130/62$, $p = 1.04\times 10^{-6}$).
+\end{itemize}
+Mid-layer \hmid{} also outperforms \texttt{pause} ($71.12\%$ pooled, $+4.12\text{pp}$, $p = 0.0210$), while trailing \hone{} by $-4.38\text{pp}$ ($p = 0.0118$). Under our preregistered falsification rule ($\ge +5.0\text{pp}$ at $p<0.01$ on both seeds), \textbf{sub-hypothesis H1(a) is formally falsified.}
+
+\paragraph{The Paradox (H1(b) confirmed with $0/1{,}600$ causal flips).} If one stopped at accuracy tables, \hone{}'s $+8.50\text{pp}$ advantage over \pausetok{} ($p = 1.04\times 10^{-6}$) would appear to prove that continuous recurrence computes load-bearing latent thoughts. The causal perturbation suite (Table~\ref{tab:perturbations}, Figure~\ref{fig:bypass_paradox}) proves the exact opposite. Across all \textbf{1,600 paired ID items} ($800$ \hone{} + $800$ \hmid{}), replacing a problem's latent slots with vectors harvested from an unrelated graph (\xswap{}) changed \textbf{zero answers} ($+0.00\text{pp}$, $p = 1.0000$ on both arms and both seeds). Deleting all four latent slots (\kstrip{}) shifted \hone{} by $+0.25\text{pp}$ ($p=0.6875$) and \hmid{} by $+0.00\text{pp}$ ($p=1.0000$); zeroing $Z$ shifted them by $+0.12\text{pp}$ and $+0.25\text{pp}$. Furthermore, all unwalled silent arms decay steeply with hop depth ($89.2\% \to 77.4\% \to 57.2\%$ across 2/3/4 hops for \hone{}) and collapse completely to chance on OOD 5--6 hop graphs ($48.12\%$, unchanged at $47.88\%$ under $k+2$ test-time steps; Figure~\ref{fig:hop_mem}A), whereas verbal \texttt{cot} holds flat at $91.25\%$ OOD.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_bypass_paradox.pdf}
+  \caption{\textbf{The Optimization-Scaffolding vs.\ Inference-Bypass Paradox and Causal Perturbation Audit.} \textbf{A:} Pooled GPT-2 unwalled arms ($n=800$). Continuous recurrence (\hone{}) delivers a highly significant $+8.50\text{pp}$ gain over static \pausetok{} ($p = 1.04\times 10^{-6}$), yet swapping in foreign latent vectors (\xswap{}), deleting all slots (\kstrip{}), or zeroing $Z$ leaves accuracy completely unchanged ($0/1{,}600$ flipped under \xswap{} across \hone{} and \hmid{}). \textbf{B:} Full perturbation heatmap ($\Delta$ pp vs.\ clean). The only large negative entries appear under Gaussian \texttt{noise} on Mamba-2 \texttt{pause} ($-9.8\text{pp}$) and \hone{} ($-9.2\text{pp}$), which are entirely explained by off-manifold syntax breakage ($\text{PF}=77$ and $\text{PF}=59$ parse failures) while \xswap{} and \kstrip{} remain null.}
+  \label{fig:bypass_paradox}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Causal perturbation suite on \texttt{test\_id} ($\Delta$ pp vs.\ clean; exact two-sided McNemar significance: $^{*}p<0.05$, $^{***}p<0.001$; parse failures PF reported in parentheses whenever $\text{PF}>0$). GPT-2 open/walled rows pool seeds 101+202 ($n=800$); Exp~3 and Mamba-2 rows use seed~101 ($n=400$).}
+\label{tab:perturbations}
+\begin{adjustbox}{max width=\textwidth}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Backbone} & \textbf{Arm} & \textbf{\texttt{cross\_swap}} & \textbf{\texttt{k0\_strip}} & \textbf{\texttt{zero}} & \textbf{\texttt{noise}} & \textbf{\texttt{option\_flip}} \\
+\midrule
+GPT-2 (pool) & \texttt{pause} & -- & -0.13 & -0.38 & -0.25 & -- \\
+GPT-2 (pool) & \texttt{h\_100} & +0.00 & +0.25 & +0.12 & -0.50 & -- \\
+GPT-2 (pool) & \texttt{h\_067\_proj} & +0.00 & +0.00 & +0.25 & +0.37 & -- \\
+GPT-2 (pool) & \texttt{h\_100\_walled} & +0.25 & -0.13 & -0.13 & -0.63 & -1.50 \\
+GPT-2 (pool) & \texttt{h\_067\_proj\_walled} & +0.75 & +0.25 & +0.00 & +0.88 & -2.37 \\
+GPT-2 (pool) & \texttt{gist\_1pass\_walled} & +0.12 & +0.00 & -0.38 & -0.50 & -0.88 \\
+\midrule
+GPT-2 (s101) & \texttt{h\_067\_r128\_walled} & -0.25 & -1.25 & -1.25 & -1.75$^{*}$ & -1.50 \\
+GPT-2 (s101) & \texttt{h\_067\_r32\_walled} & -0.50 & +1.00 & +1.75 & -0.25 & -0.75 \\
+GPT-2 (s101) & \texttt{h\_067\_r8\_walled} & -0.50 & -1.50 & -1.50 & -0.75 & -5.25$^{*}$ \\
+\midrule
+Mamba-2 (s101) & \texttt{pause} & -- & -0.75 (PF=2) & -3.25$^{*}$ (PF=14) & -9.75$^{***}$ (PF=77) & -- \\
+Mamba-2 (s101) & \texttt{h\_100} & +0.75 (PF=1) & +1.25 (PF=1) & -2.50 (PF=19) & -9.25$^{***}$ (PF=59) & -- \\
+Mamba-2 (s101) & \texttt{h\_067\_proj} & +0.50 & +0.00 & +0.00 & +0.00 (PF=11) & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsection{Experiment 1B: Pure Mamba-2 130M (Zero KV-Cache) and the Parse-Fail Artifact}
+\label{sec:exp1b}
+% ---------------------------------------------------------------------------
+If unwalled GPT-2 bypasses its latent slots because self-attention can re-read the premises through its KV-cache, what happens in an architecture that \emph{has no KV-cache}? Experiment~1B tests \texttt{AntonV/mamba2-130m-hf} (130M parameters, 24 SSD blocks, 0\% attention).
+
+First, Mamba-2 has ample capacity to solve ProsQA when allowed explicit verbal steps: \texttt{cot} reaches \textbf{91.25\% ID} ($95\%$ CI $[88.1\%, 93.6\%]$, with $92.3\%$ on 4-hop graphs) and \textbf{88.50\% OOD} on unseen 5--6 hop graphs---virtually matching GPT-2 \texttt{cot} ($91.50\%$ ID / $91.25\%$ OOD).
+
+Yet the moment verbal steps are removed, \emph{every} silent Mamba-2 arm collapses to chance:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \texttt{no\_cot}: $53.25\%$ ID / $55.75\%$ OOD.
+  \item \texttt{pause}: $53.50\%$ ID / $53.25\%$ OOD ($p = 1.0000$ vs.\ \texttt{no\_cot}).
+  \item \hone{}: $54.00\%$ ID / $55.50\%$ OOD ($p = 0.9285$ vs.\ \texttt{pause}; $-37.25\text{pp}$ vs.\ \texttt{cot}, $p = 1.95\times 10^{-31}$).
+  \item \hmid{}: $53.75\%$ ID / $53.50\%$ OOD ($p = 1.0000$ vs.\ \hone{}; $-37.50\text{pp}$ vs.\ \texttt{cot}, $p = 7.91\times 10^{-31}$).
+\end{itemize}
+This failure is \emph{not} an optimization stall: as Figure~\ref{fig:hop_mem}B shows, both Mamba-2 \hone{} and \hmid{} drive Stage-4 training cross-entropy loss all the way down to \textbf{0.0001} (100\% memorization of the $3{,}000$ training graphs) while validation accuracy stays flat at $50\%$--$52\%$. Without a KV-cache to revisit earlier graph edges, a fixed-size recurrent SSM state memorizes training graphs rather than learning a generalizable multi-hop traversal algorithm in 4 latent steps.
+
+\paragraph{Exposing the Gaussian-noise artifact.} Table~\ref{tab:perturbations} and Figure~\ref{fig:bypass_paradox}B highlight a critical methodological trap. Under isotropic Gaussian \texttt{noise}, Mamba-2 \texttt{pause} drops $-9.75\text{pp}$ ($p<10^{-3}$) and \hone{} drops $-9.25\text{pp}$ ($p<10^{-3}$). Taken in isolation, that would look like causal engagement of the latent slots. Yet \xswap{} ($+0.75\text{pp}$, $p=0.6476$) and \kstrip{} ($+1.25\text{pp}$, $p=0.3323$) produce \emph{zero} drop, and inspecting output formatting shows why: Gaussian noise pushes Mamba-2's recurrent state off-manifold, causing parse failures to explode from $\text{PF}=1$--$2$ (clean) to $\text{PF}=59$ (\hone{}) and $\text{PF}=77$ (\texttt{pause}), with \texttt{zero} likewise inducing $\text{PF}=14$--$19$. Meanwhile, sphere-matched \hmid{} suffers far fewer parse failures ($\text{PF}=11$) and $+0.00\text{pp}$ accuracy change under noise. \textbf{In latent-reasoning audits, Gaussian noise without parse-failure tracking and \xswap{}/\kstrip{} controls produces false-positive causality.}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_hop_and_memorization.pdf}
+  \caption{\textbf{Hop-Depth Extrapolation and Memorization Without Generalization.} \textbf{A:} Exact-match accuracy from 2 to 6 hops. Both GPT-2 and Mamba-2 verbal \texttt{cot} stay near $90\%$ through 6-hop OOD graphs, whereas unwalled GPT-2 silent arms decay sharply from 2 to 4 hops and hit the $50\%$ floor at 5--6 hops; walled GPT-2 and silent Mamba-2 sit near $50\%$ across all depths. \textbf{B:} Stage-4 training loss (dotted, right axis) vs.\ validation ID accuracy (solid, left axis) on seed~101. Unwalled GPT-2 \hone{} generalizes cleanly while memorizing, whereas walled GPT-2 and both Mamba-2 latent arms drive training loss to $0.04$ and $0.0001$, respectively, while validation accuracy flatlines at $50\%$--$52\%$.}
+  \label{fig:hop_mem}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Experiments 2 \& 3: Physically Walled GPT-2 and Low-Rank Bottleneck Sweep}
+\label{sec:exp23}
+% ---------------------------------------------------------------------------
+Experiment~2 tests whether explicitly severing GPT-2's KV-cache via the two-phase \eotok{} wall forces the model to route graph reasoning through $Z$. First, the zero-leakage sanity check passes cleanly: \texttt{wall\_leak\_max\_diff} $= 0.0$ on all 9 walled arms, and \kstrip{} sits strictly inside $[48.5\%, 52.0\%]$.
+
+Second, denying Phase~2 access to the premise tokens collapses \emph{every} GPT-2 arm to chance across both seeds (Table~\ref{tab:main_results}, Figure~\ref{fig:double_dissociation}A):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \texttt{h\_100\_walled}: $51.38\%$ pooled ($52.25\%$ s101 / $50.50\%$ s202; $-24.12\text{pp}$ vs.\ unwalled \hone{}, $p = 6.04\times 10^{-26}$).
+  \item \texttt{h\_067\_proj\_walled}: $49.00\%$ pooled ($46.50\%$ s101 / $51.50\%$ s202; $-22.12\text{pp}$ vs.\ unwalled \hmid{}, $p = 1.86\times 10^{-24}$).
+  \item \texttt{gist\_1pass\_walled}: $49.88\%$ pooled ($49.25\%$ s101 / $50.50\%$ s202; $p \ge 0.488$ vs.\ both recurrent walled arms).
+\end{itemize}
+Just as in Mamba-2, Stage-4 training loss falls sharply ($0.041$--$0.058$, Figure~\ref{fig:hop_mem}B) while validation and test accuracy remain pinned at chance, with null \xswap{} ($+0.12$ to $+0.75\text{pp}$, all $p \ge 0.070$) and null \texttt{option\_flip} ($-0.88$ to $-2.37\text{pp}$, all ns).
+
+In Experiment~3 (seed~101), sweeping Rosetta low-rank projections $W_r = BA$ behind the wall yields $47.75\%$ ($r=128$), $51.00\%$ ($r=32$), and $52.00\%$ ($r=8$), all statistically indistinguishable from full-rank \texttt{h\_067\_proj\_walled} ($46.50\%$, all pairwise $p \ge 0.071$) and from chance. (A single nominal $-5.25\text{pp}$ \texttt{option\_flip} wiggle on $r=8$, $p<0.05$ uncorrected across 50+ perturbation tests, reflects random fluctuation around a $52.0\%$ coin-flip baseline.) Thus, H3, H4, and H5 are cleanly resolved at the chance floor: at 124M scale, staged CoT removal cannot form a generalizable continuous bottleneck once KV-cache re-reading is eliminated.
+
+% ---------------------------------------------------------------------------
+\subsection{Mechanistic Autopsy: Subspace Collapse and the Logit-Lens Illusion}
+\label{sec:mechanistic}
+% ---------------------------------------------------------------------------
+To inspect what actually happens inside the $d=768$ latent vectors across all 15 recurrent and gist arms, Table~\ref{tab:mechanistic} and Figure~\ref{fig:mechanistic} pair SVD dimensionality analysis with Step-4 logit-lens readouts.
+
+\begin{table}[!htbp]
+\centering
+\caption{Mechanistic autopsy of latent representations across GPT-2 (seed~101; seed~202 exhibits the same patterns) and Pure Mamba-2 (seed~101): SVD participation ratio (PR), Shannon effective rank (ShRank), top-8 spectral energy ($E_8$), Step-4 logit-lens mode top-1 token and mean graph-path probability mass (PM) at $0.67L$ and $1.00L$ ($n=60$), final Stage-4 training loss, and ID test accuracy.}
+\label{tab:mechanistic}
+\begin{adjustbox}{max width=\textwidth}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Backbone} & \textbf{Arm} & \textbf{PR} & \textbf{ShRank} & \textbf{$E_8$} & \makecell{\textbf{S4 $0.67L$}\\\textbf{Mode (PM)}} & \makecell{\textbf{S4 $1.00L$}\\\textbf{Mode (PM)}} & \textbf{Loss} & \makecell{\textbf{ID}\\\textbf{(\%)}} \\
+\midrule
+GPT-2 & \texttt{h\_100} & 3.06 & 5.04 & 95.1\% & \texttt{<|eot|>} (0.0008) & \texttt{'\#\#\#'} (0.0067) & 0.0128 & 74.25 \\
+GPT-2 & \texttt{h\_067\_proj} & 4.23 & 14.93 & 73.8\% & \texttt{'\#\#\#'} (0.0000) & \texttt{'\#\#\#'} (0.0000) & 0.0134 & 70.75 \\
+GPT-2 & \texttt{h\_100\_walled} & 5.18 & 15.05 & 76.6\% & \texttt{'us'} (0.0357) & \texttt{' tor'} (\textbf{0.3079}) & 0.0409 & 52.25 \\
+GPT-2 & \texttt{h\_067\_proj\_walled} & 2.76 & 6.68 & 88.0\% & \texttt{'OULD'} (0.0000) & \texttt{'\#\#\#'} (0.0046) & 0.0518 & 46.50 \\
+GPT-2 & \texttt{gist\_1pass\_walled} & 1.49 & 2.89 & 93.3\% & -- & -- & 0.0575 & 49.25 \\
+GPT-2 & \texttt{h\_067\_r128\_walled} & 2.31 & 4.87 & 91.9\% & \texttt{'\#\#\#'} (0.0011) & \texttt{'\#\#\#'} (0.0071) & 0.0512 & 47.75 \\
+GPT-2 & \texttt{h\_067\_r32\_walled} & 2.29 & 4.18 & 93.9\% & \texttt{'\#\#\#'} (0.0000) & \texttt{'\#\#\#'} (0.0003) & 0.0512 & 51.00 \\
+GPT-2 & \texttt{h\_067\_r8\_walled} & 1.18 & 1.50 & 100.0\% & \texttt{'\#\#\#'} (0.0001) & \texttt{'\#\#\#'} (0.0050) & 0.0482 & 52.00 \\
+\midrule
+Mamba-2 & \texttt{h\_100} & 2.38 & 4.08 & 94.8\% & \texttt{'\textbackslash{}n'} (0.0000) & \texttt{'\#\#\#'} (0.0000) & 0.0001 & 54.00 \\
+Mamba-2 & \texttt{h\_067\_proj} & 4.20 & 12.73 & 78.3\% & \texttt{' and'} (0.0000) & \texttt{' is'} (\textbf{0.0836}) & 0.0001 & 53.75 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabnote{Seed~202 confirms the same dissociation: unwalled \texttt{h\_100} has $\text{PR}=2.88$, $E_8=93.1\%$, and Step-4 $1.00L$ \texttt{'\#\#\#'} ($1.000$, PM $0.0000$), whereas walled \texttt{h\_100\_walled} has $\text{PR}=3.49$ and Step-4 $1.00L$ mode \texttt{' imp'} ($0.710$, PM $0.3364$) while still scoring $50.50\%$ ID.}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_mechanistic_autopsy.pdf}
+  \caption{\textbf{Mechanistic Autopsy: Subspace Collapse vs.\ the Logit-Lens Illusion.} \textbf{A:} Effective dimensionality (Participation Ratio and Shannon Effective Rank out of $d=768$, seed~101). Raw $1.00L$ recurrence collapses into 2.4--3.1 effective dimensions on both GPT-2 and Mamba-2, while mid-layer $0.67L + W$ expands Shannon rank roughly $3\times$ ($5.0 \to 14.9$ on GPT-2; $4.1 \to 12.7$ on Mamba-2). \textbf{B:} Step 1--4 logit-lens graph-path probability mass at $1.00L$. Both GPT-2 \texttt{h\_100\_walled} ($\approx 31\%$ path mass) and Mamba-2 \texttt{h\_067\_proj} ($0.0\% \to 8.36\%$, escaping the \texttt{'\#\#\#'} attractor) display rising, legible graph-concept mass across slots while remaining strictly at $51\%$--$54\%$ chance.}
+  \label{fig:mechanistic}
+\end{figure}
+
+Two mechanistic patterns emerge cleanly across both architectures:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Final-layer recurrence collapses dimensionality; mid-layer $0.67L + W$ expands it.} Unwalled GPT-2 \hone{} packs $95.1\%$ ($93.1\%$ s202) of its latent variance into just 8 dimensions ($\text{PR}=2.97$, Shannon rank $5.08$), and Mamba-2 \hone{} collapses even tighter ($\text{PR}=2.38$, Shannon rank $4.08$, $E_8=94.8\%$, $100\%$ \texttt{'\#\#\#'} fixed point). Tapping $0.67L + W$ (\hmid{}) nearly triples Shannon effective rank on both GPT-2 ($5.04 \to 14.93$) and Mamba-2 ($4.08 \to 12.73$) and breaks Mamba-2's \texttt{'\#\#\#'} attractor (lifting Step-4 path mass from $0.0000 \to 0.0836$).
+  \item \textbf{Logit-lens ``thoughts'' do not imply causal reasoning.} The most striking cautionary finding in Table~\ref{tab:mechanistic} is \texttt{h\_100\_walled}: forcing GPT-2 through the physical wall genuinely drives graph-concept probability mass at $1.00L$ up to \textbf{30.8\%} (seed~101, decoding \texttt{' tor'}) and \textbf{33.6\%} (seed~202, decoding \texttt{' imp'}) across all four latent slots (Figure~\ref{fig:mechanistic}B). Similarly, Mamba-2 \hmid{} smoothly ramps path mass across slots ($0.0\% \to 0.6\% \to 3.6\% \to 8.4\%$). Yet \emph{neither} model generalizes past chance ($51.38\%$ and $53.75\%$), and \emph{neither} shows causal \xswap{} dependence. In other words, unembedding projections can decode plausible intermediate entity/concept tokens from latent slots that are functionally decorative or overfit to training-graph statistics \citep{belrose2023tunedlens}.
+\end{enumerate}
+
+\clearpage
+% ===========================================================================
+\section{Preregistered OSF Hypothesis Audit (H1--H5)}
+\label{sec:osf_audit}
+% ===========================================================================
+
+In keeping with strict confirmatory reporting, the box below audits every preregistered hypothesis against our frozen OSF criteria (\href{\osfurl}{\texttt{\osfdoi}}) without post-hoc redefinition.
+
+\begin{auditbox}{Complete Confirmatory Audit Against OSF Preregistration (\texttt{\osfdoi})}
+\begin{itemize}[leftmargin=1.3em,itemsep=3pt]
+  \item \textbf{H1 --- Transformer Latent-Bypass Replication (Exp~1A): PARTIALLY FALSIFIED (H1a Falsified / H1b Confirmed).}
+    \emph{H1(a)} predicted \texttt{pause} $\ge$ \hone{} (within $+2.0\text{pp}$); \textbf{falsified} because \hone{} beat \texttt{pause} by $+8.50\text{pp}$ ($p=0.00068$) on \emph{both} fresh seeds (pooled $p=1.04\times 10^{-6}$).
+    \emph{H1(b)} predicted causal bypass ($<3.0\text{pp}$ drop under \xswap{} and \kstrip{}); \textbf{strongly confirmed} ($0/1{,}600$ flipped under \xswap{}; $+0.25\text{pp}$ / $+0.00\text{pp}$ under \kstrip{}). Together, H1(a)+H1(b) establish the \emph{Optimization-Scaffolding vs.\ Inference-Bypass Paradox}.
+  \item \textbf{H2 --- Pure SSM Zero-KV-Cache Test (Exp~1B): H2a FALSIFIED / H2b COLLAPSE.}
+    Mamba-2 130M did not exhibit $\ge 10\text{pp}$ causal engagement under \xswap{} ($+0.75\text{pp}$ \hone{}, $+0.50\text{pp}$ \hmid{}) and did not beat \texttt{pause} ($54.00\%$ vs.\ $53.50\%$, $p=0.9285$). Rather than coasting at high accuracy, removing verbal CoT collapsed Mamba-2 from $91.25\%$ straight to chance ($53.25\%$--$54.00\%$).
+  \item \textbf{H3 --- Physical \eotok{} Wall Causal Engagement (Exp~2): ZERO-LEAKAGE CONFIRMED / CAUSAL ENGAGEMENT FALSIFIED AT CHANCE FLOOR.}
+    The zero-leakage gate passed cleanly (\texttt{wall\_leak\_max\_diff} $= 0.0$; \kstrip{} $48.5\%$--$52.0\%$). However, no walled arm reached the $\ge 65\%$ accuracy threshold needed to test $\ge 15\text{pp}$ \xswap{} drops; all clustered at $49.0\%$--$51.4\%$ chance.
+  \item \textbf{H4 --- Walled $0.67L$ vs.\ $1.00L$ vs.\ 1-Pass Gist (Exp~2): FALSIFIED (Null at Chance Floor).}
+    \texttt{h\_067\_proj\_walled} ($49.00\%$) did not outperform \texttt{h\_100\_walled} ($51.38\%$, $p=0.200$) or \texttt{gist\_1pass\_walled} ($49.88\%$, $p=0.718$).
+  \item \textbf{H5 --- Rosetta Low-Rank Wire Sweep Behind Wall (Exp~3): FALSIFIED (Null at Chance Floor).}
+    At $r \in \{128, 32, 8\}$, ID accuracies remained at $47.75\%$, $51.00\%$, and $52.00\%$ (all $p \ge 0.071$ vs.\ $r=768$), with no monotonic bandwidth curve or semantic \texttt{option\_flip} separation above chance.
+\end{itemize}
+\end{auditbox}
+
+% ===========================================================================
+\section{Discussion}
+\label{sec:discussion}
+% ===========================================================================
+
+\subsection{Why Does Recurrent Training Help Weights Even When Inference Bypasses the Slots?}
+The most surprising empirical discovery of this study---made visible only because our preregistration forced us to test both \pausetok{} controls \emph{and} \xswap{} perturbations on fresh seeds---is that unwalled \hone{} beats \pausetok{} by $+8.50\text{pp}$ ($p = 1.04\times 10^{-6}$) while suffering $0/800$ flips when its latent slots are replaced by foreign vectors. How can a mechanism that is causally inert at test time produce a large, repeatable generalization boost?
+
+We propose a concrete \textbf{gradient-scaffolding mechanism}: during Stages~1--3 of the progressive CoT-removal curriculum, the model still predicts remaining verbal CoT steps conditioned on the first 1--3 continuous latent slots. Unlike a static \pausetok{} embedding (whose forward representation is constant across prompts and carries zero prompt-conditioned gradient backward into the premise encoder through the slot position), feeding $h_{1.00L}$ back into the residual stream creates a differentiable, multi-pass recurrent path through all 12 layers during Stages~1--4. Backpropagating answer and residual-CoT gradients through that recurrent loop supplies richer, higher-rank supervision directly into the Transformer's premise-reading attention heads and MLP blocks. By the end of Stage~4, those strengthened attention circuits can resolve 2--3 hop queries directly from the prompt's KV-cache in a single final forward pass, allowing the latent slots themselves to collapse onto a low-rank constant separator (\texttt{'\#\#\#'}, $\text{PR} \approx 3$) without hurting loss.
+
+This explanation also accounts for why \hone{} outperformed \hmid{} by $+4.38\text{pp}$ ($p=0.0118$) in unwalled GPT-2: \hone{} backpropagates recurrent gradients through all 12 layers ($4\times 12 = 48$ layer evaluations per step), whereas \hmid{} truncates the recurrent tap at layer~8 ($4\times 8 = 32$ layer evaluations), providing less gradient-scaffolding depth to the upper attention blocks (layers 9--12) that execute the final KV-cache readout.
+
+\subsection{The Architectural Double Dissociation: Why KV-Cache Access Governs Silent Multi-Hop Accuracy}
+Pairing Experiment~1B (Pure Mamba-2) with Experiment~2 (Physically Walled GPT-2) rules out the obvious objection that walled GPT-2 failed merely because our two-phase \eotok{} split created an unnatural training distribution. Pure Mamba-2 received the \emph{exact same} single-phase unwalled prompt sequence as GPT-2 Exp~1A---no wall, no split tensor, no mask intervention---and readily achieved $91.25\%$ ID / $88.50\%$ OOD with verbal CoT. Yet without an attention KV-cache, Mamba-2's silent arms collapsed to $53.3\%$--$54.0\%$, mirroring walled GPT-2 ($49.0\%$--$51.4\%$).
+
+Why does verbal CoT work at $91.25\%$ on Mamba-2 when 4-step continuous recurrence fails at $54.00\%$? Explicit CoT externalizes graph search as discrete, orthogonal token updates that cleanly refresh the SSM's recurrent state one edge at a time (\emph{``Kip is a rempus. Every rempus is a gwompus...''}) while keeping training supervision dense at every hop. Once those intermediate tokens are stripped in Stage~4, the SSM receives only a sparse binary answer gradient at the end of a shuffled 15--21 node DAG; its high-capacity recurrent state immediately overfits the $3{,}000$ training graphs ($\text{loss} \to 0.0001$) rather than discovering a generalizable continuous BFS operator.
+
+\subsection{Methodological Standards for Future Latent-Reasoning Claims}
+Our 23-arm audit yields three concrete evaluation standards that we recommend for all future work claiming continuous latent reasoning or ``neuralese'':
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Never infer latent reasoning from accuracy over \pausetok{} alone.} Our $+8.50\text{pp}$ ($p=1.04\times 10^{-6}$) gain of \hone{} over \pausetok{} with $0/800$ \xswap{} flips proves that accuracy superiority over pause tokens is compatible with $100\%$ inference-time bypass.
+  \item \textbf{Always pair \xswap{} and \kstrip{} with parse-failure auditing.} Isotropic Gaussian noise can manufacture dramatic accuracy drops ($-9.8\text{pp}$ on Mamba-2) solely by corrupting output formatting ($\text{PF}=77$). True causal latent computation must degrade under manifold-preserving \xswap{} and \kstrip{} without inflating parse failures.
+  \item \textbf{Never treat logit-lens decodability as proof of causal use.} Walled GPT-2 \texttt{h\_100\_walled} places $>30\%$ probability mass on genuine ProsQA path tokens inside its latent slots while scoring $51.4\%$ chance; Mamba-2 \hmid{} escapes \texttt{'\#\#\#'} collapse and ramps path mass to $8.4\%$ while scoring $53.8\%$ chance. Mechanistic legibility and causal utility are strictly dissociable.
+\end{enumerate}
+
+% ===========================================================================
+\section{Limitations and Scope}
+\label{sec:limitations}
+% ===========================================================================
+Several boundaries define the exact scope of our conclusions:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Model scale (124M--130M):} Both confirmatory backbones match the GPT-2 124M scale used in the original COCONUT ProsQA benchmark \citep{hao2024coconut}. Larger pretrained models (7B--32B) or architectures pre-trained specifically for recurrent latent computation may possess stronger inductive biases for utilizing walled or SSM continuous bottlenecks.
+  \item \textbf{Training-set scale and curriculum length:} Our protocol used $N_{\text{train}}=5{,}000$ (GPT-2) and $3{,}000$ (Mamba-2) with 19 total curriculum epochs. Larger synthetic corpora (e.g., $10^5+$ ProsQA graphs) or explicit auxiliary supervision on latent vectors could prevent the Stage-4 memorization observed in walled GPT-2 and Mamba-2, though requiring intermediate supervision would itself test supervised latent distillation rather than emergent neuralese.
+  \item \textbf{Single Mamba-2 seed and hardware kernel acceleration:} Exp~1B ran on a single fresh seed (\texttt{seed=101}) due to recurrent Mamba-2 compute cost; however, its null separation across all four silent arms ($53.25\%$--$54.00\%$, all $p \ge 0.93$) and $0.0001$ training loss are unambiguous. As verified across 13 matched training epochs in Appendix~\ref{app:kernel_equiv}, switching Mamba-2 \hone{} and \hmid{} from pure-PyTorch reference SSD scans (A100, $20.72\text{GB}$ peak VRAM) to fused CUDA/Triton \texttt{mamba\_ssm} kernels (L4, $4.14\text{GB}$ peak VRAM) preserved virtually identical loss trajectories ($r = 0.9997$, $\text{MAE} = 0.0033$) and identical chance-floor validation accuracy ($50.3\%$--$52.7\%$).
+  \item \textbf{Task family:} ProsQA tests symbolic DAG reachability with binary forced choice; continuous latent slots may behave differently on tasks requiring continuous numerical approximation or non-symbolic spatial planning.
+\end{itemize}
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ===========================================================================
+Across 23 OSF-preregistered confirmatory arms spanning GPT-2 124M and Pure Mamba-2 130M, we uncover an unmistakable separation between what continuous latent recurrence does \emph{during training} and what it does \emph{at inference}. In an unwalled Transformer, recurrent latent slots provide a powerful, reproducible gradient scaffold ($+8.50\text{pp}$ over static \pausetok{}, $p=1.04\times 10^{-6}$), yet are bypassed $100\%$ of the time at inference ($0/1{,}600$ flipped under \xswap{}). When the Transformer's KV-cache shortcut is removed---either externally via a physically airtight \eotok{} wall or architecturally inside a pure Mamba-2 SSM---silent multi-hop reasoning collapses to the $50\%$ chance floor even when training loss hits $0.0001$ and logit-lens projections decode $>30\%$ graph-path token mass. Building genuine, load-bearing neuralese will require architectures and objectives that survive both physical KV-cache isolation and manifold-preserving causal slot swaps.
+
+\FloatBarrier
+% ===========================================================================
+\appendix
+\section{Hardware \& Kernel Equivalence Audit (Pure-PyTorch A100 vs.\ Fused CUDA/Triton L4)}
+\label{app:kernel_equiv}
+% ===========================================================================
+During Exp~1B on \texttt{AntonV/mamba2-130m-hf} (\texttt{seed=101}, $N_{\text{train}}=3{,}000$), \texttt{no\_cot}, \texttt{cot}, and \texttt{pause} executed with PyTorch's reference SSD scan on an NVIDIA L4, whereas the two 4-step recurrent arms (\hone{} and \hmid{}) utilized installed fused CUDA/Triton \texttt{mamba\_ssm} / \texttt{causal\_conv1d} kernels under the exact same frozen script (\texttt{run2\_\allowbreak confirmatory\_\allowbreak v1\_2.py}, SHA-256 \texttt{dca61f76...}) and identical hyperparameters (\texttt{bs=2}, \texttt{accum=16}, effective batch size 32, \texttt{bf16}).
+
+To verify empirically that changing GPU architecture (A100 vs.\ L4) and SSD backend (pure PyTorch vs.\ fused CUDA/Triton) did not alter optimization dynamics or generalization, Table~\ref{tab:kernel_equiv} compares all 13 completed epochs of an earlier pure-PyTorch A100 \hone{} run (which hit Colab's session timeout at $17{,}746\text{s}$ during Stage~4 Epoch~7, peaking at $20.72\text{GB}$ VRAM) against the completed fused-kernel L4 \hone{} run ($4.14\text{GB}$ peak VRAM, $5\times$ memory reduction). Across all 13 matched epochs, the two training-loss trajectories track each other with Pearson correlation $r = 0.9997$ ($\text{MAE} = 0.0033$, max $|\Delta| = 0.0118$), both converge to exact loss $0.0001$ by Stage~4 Epoch~7, and every validation checkpoint on both backends remains strictly inside the $50.3\%$--$52.7\%$ chance band.
+
+\begin{table}[!htbp]
+\centering
+\caption{Epoch-by-epoch hardware and kernel equivalence audit for Mamba-2 130M \texttt{h\_100} (\texttt{seed=101}, $N_{\text{train}}=3{,}000$, identical SHA-256 \texttt{dca61f76}): pure-PyTorch reference SSD scan on NVIDIA A100 ($20.72\text{GB}$ peak VRAM; timed out after Stage~4 Ep~7 at $17{,}746\text{s}$) vs.\ fused CUDA/Triton \texttt{mamba\_ssm} kernels on NVIDIA L4 ($4.14\text{GB}$ peak VRAM). Across all 13 matched epochs: Pearson $r = 0.9997$, $\text{MAE} = 0.0033$.}
+\label{tab:kernel_equiv}
+\begin{adjustbox}{max width=\textwidth}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Stage / Epoch} & \makecell{\textbf{A100 Pure-PyTorch}\\\textbf{Train Loss}} & \makecell{\textbf{L4 Fused-Kernel}\\\textbf{Train Loss}} & \makecell{\textbf{$|\Delta|$}\\\textbf{Loss}} & \makecell{\textbf{A100 Val}\\\textbf{ID (\%)}} & \makecell{\textbf{L4 Val}\\\textbf{ID (\%)}} \\
+\midrule
+Stage 1/4, Ep 1 & 0.2122 & 0.2178 & 0.0056 & -- & -- \\
+Stage 1/4, Ep 2 & 0.0035 & 0.0032 & 0.0003 & -- & -- \\
+Stage 2/4, Ep 1 & 0.2430 & 0.2548 & 0.0118 & -- & -- \\
+Stage 2/4, Ep 2 & 0.0831 & 0.0850 & 0.0019 & -- & -- \\
+Stage 3/4, Ep 1 & 0.1346 & 0.1377 & 0.0031 & -- & -- \\
+Stage 3/4, Ep 2 & 0.0861 & 0.0913 & 0.0052 & -- & -- \\
+Stage 4/4, Ep 1 & 0.0673 & 0.0700 & 0.0027 & -- & -- \\
+Stage 4/4, Ep 2 & 0.0524 & 0.0587 & 0.0063 & 52.67 & 52.00 \\
+Stage 4/4, Ep 3 & 0.0275 & 0.0306 & 0.0031 & -- & -- \\
+Stage 4/4, Ep 4 & 0.0085 & 0.0103 & 0.0018 & 51.67 & 51.00 \\
+Stage 4/4, Ep 5 & 0.0023 & 0.0032 & 0.0009 & -- & -- \\
+Stage 4/4, Ep 6 & 0.0004 & 0.0003 & 0.0001 & 50.33 & 52.33 \\
+Stage 4/4, Ep 7 & 0.0001 & 0.0001 & 0.0000 & -- & -- \\
+Stage 4/4, Ep 8 & \textit{(timeout)} & 0.0001 & -- & \textit{(timeout)} & 52.00 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{Reproducibility and Artifacts Checklist}
+\label{app:repro}
+All code, raw per-arm JSON outputs (including per-item binary correctness arrays for all 23 arms), OSF preregistration documents, analysis scripts, and vector figures are archived at \url{\repourl}, OSF (\url{\osfurl}), and Zenodo (\url{\zenodourl}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Frozen confirmatory script:} \texttt{run2\_\allowbreak confirmatory\_\allowbreak v1\_2.py} (SHA-256 \texttt{\frozensha}).
+  \item \textbf{Deterministic CPU analysis \& figure script:} \texttt{analyze\_\allowbreak and\_\allowbreak plot\_\allowbreak paper5.py}, verifying all 23/23 arms, exact hash match, and \texttt{wall\_leak\_max\_diff} $= 0.0$ across all 9 walled runs.
+  \item \textbf{Quarantined pilot archive (\texttt{seed=42}):} \nolinkurl{run1_gpt2_v3_summary.json} and \nolinkurl{gate1_autopsy_results.json}, stored separately from confirmatory directories.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
