@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, frozen confirmatory script, analysis pipeline, or 23-arm ProsQA results, please cite this work."
+title: "Oneiros Neuralese: The Optimization-Scaffolding vs. Inference-Bypass Paradox and Zero-KV-Cache Collapse in Continuous Latent Reasoning"
+version: "1.0.0"
+date-released: 2026-12-21
+doi: 10.5281/zenodo.25513245
+url: "https://github.com/THiiiRD-v1/oneiros-neuralese"
+repository-code: "https://github.com/THiiiRD-v1/oneiros-neuralese"
+license: MIT
+authors:
+  - family-names: "Tufano"
+    given-names: "Joseph B."
+    alias: "THiiiRD-v1"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25513245"
+    description: "Zenodo All-Versions Concept DOI"
+  - type: doi
+    value: "10.5281/zenodo.25513246"
+    description: "Zenodo v1.0 Preprint DOI"
+  - type: doi
+    value: "10.17605/OSF.IO/GMXPD"
+    description: "OSF Preregistration DOI"
+keywords:
+  - mechanistic-interpretability
+  - continuous-latent-reasoning
+  - coconut
+  - neuralese
+  - mamba-2
+  - state-space-models
+  - gpt-2
+  - kv-cache
+  - pause-tokens
+  - causal-intervention
+  - logit-lens
+  - prosqa
+  - osf-preregistration
+  - oneiros-loom
